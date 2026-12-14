@@ -29,5 +29,6 @@
   "signed_links_stripped": 56,
   "asset_links_remapped": 37,
   "datasheets_resolved": 0,
-  "status": "prepared"
+  "status": "verified",
+  "verification": "All 24 table counts matched; no orphan messages; imported customer and catalog visible; new catalog CRUD verified and temporary item removed."
 }

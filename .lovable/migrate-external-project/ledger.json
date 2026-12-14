@@ -17,8 +17,8 @@
     "capability": "records",
     "source": "data/backup",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Bundled 181 catalog_items and 64 catalogs exports preserved and sanitized but not loaded; obtain complete historical exports and storage inventory before reconciling."
+    "status": "verified",
+    "next_action": "Applied the approved GitHub historical data migration: 4,371 records across 24 tables; all counts matched, messages had zero orphan customer links, imported customer search/catalog metadata and temporary catalog CRUD verified."
   },
   {
     "capability": "auth identities",
@@ -32,7 +32,7 @@
     "source": "server password and signed cookies",
     "outcome": "preserve",
     "status": "partially_verified",
-    "next_action": "Administrator password configured securely; invalid password denial and catalog CRUD verified. Original custom team login retained pending verified identity migration. Original NOC intentionally remains open as in source; needs owner review before loading private station records."
+    "next_action": "Original administrator password guard verified. Imported team records preserved; verified-email identity migration pending. Original NOC read/classification remains open as in source; owner review of station names, public metadata writes and telemetry refresh is still required."
   },
   {
     "capability": "uploaded file bytes",
@@ -45,8 +45,8 @@
     "capability": "external providers",
     "source": "n8n, Firebase, QuickConnect, Deye, Solis",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Configure retained provider credentials"
+    "status": "partially_verified",
+    "next_action": "GitHub API and n8n linked afresh in the new workspace; repository read and n8n workflow list returned HTTP 200. SMS, Firebase, Solis and Deye remain unconfigured after the secure credential form was declined."
   },
   {
     "capability": "public endpoints",
@@ -60,7 +60,7 @@
     "source": "bot and telemetry ingress",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Original caller configuration required"
+    "next_action": "Fresh n8n connection verified, but workflow callbacks still include old application hosts. BOT_INGEST_SECRET/shared caller setup and cutover verification remain required; no workflows executed or changed."
   },
   {
     "capability": "schedules",
@@ -74,20 +74,20 @@
     "source": "environment names",
     "outcome": "preserve",
     "status": "partially_verified",
-    "next_action": "DASHBOARD_PASSWORD and app-only QUOTE_SESSION_SECRET configured; retained third-party credentials missing."
+    "next_action": "DASHBOARD_PASSWORD, QUOTE_SESSION_SECRET and fresh connector-managed GITHUB_API_KEY/N8N_API_KEY are configured. FLOW_PIN, ENGINEER_ADDER_CODE, BOT_INGEST_SECRET and SMS/inverter credentials remain missing; do not treat pasted credentials as stored."
   },
   {
     "capability": "cutover",
     "source": "original application hosts",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Publish and update external callers when ready"
+    "next_action": "Published application URL exists. Fresh workspace connector credentials require republishing for live runtime. Verify old callback hosts and schedules before cutover; do not assume provider delivery is active."
   },
   {
     "capability": "verification",
     "source": "browser and tests",
     "outcome": "verify",
     "status": "partially_verified",
-    "next_action": "698 tests in 117 source test files passed; desktop/mobile entry and 442-item original catalog library verified; administrator login and catalog CRUD verified, temporary rows removed; external providers and historical identity/data paths remain pending."
+    "next_action": "698 tests in 117 files passed after the data migration. Imported customer search and catalog metadata verified on the running app; catalog create/read/update/delete passed with temporary item removed; unsigned bot-message returns 401. Provider delivery, imported-user sign-in and storage-only media remain unchecked."
   }
 ]

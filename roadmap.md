@@ -3,8 +3,10 @@
 - [x] Import original pages, source dependencies and all available asset bytes.
 - [x] Restore original schema and private storage buckets in Lovable Cloud.
 - [x] Verify desktop/mobile entry, administrator login and catalog create/read/update/delete.
-- [ ] Execute the approved migration of all available historical GitHub records, then verify counts, relations and app access. User authentication verification and storage-only files still require missing exports.
-- [ ] Configure retained n8n, SMS, Firebase and inverter provider credentials, then verify those services.
+- [x] Import and verify all 4,371 available historical GitHub records across 24 tables, customer search/catalog display and a new catalog write.
+- [ ] Migrate imported user sign-in after verified email mappings are supplied; recover storage-only attachments and three catalog PDFs absent from GitHub.
+- [ ] Configure missing SMS, Firebase, Solis, Deye, engineer-entry and bot shared credentials; secure form was declined. Fresh n8n connection is verified, delivery/callback cutover is not.
 - [ ] Supply the original desktop executable and storage-only attachments; publish and update external callers and schedules.
 
-- [ ] Connect GitHub API and n8n afresh in the new workspace; previous workspace connections are no longer valid.
+- [x] Connect GitHub API and n8n afresh in the new workspace and verify safe reads. Previous workspace connection references are invalid.
+- [ ] Review original open NOC access, classification writes and refresh before changing access boundaries.
