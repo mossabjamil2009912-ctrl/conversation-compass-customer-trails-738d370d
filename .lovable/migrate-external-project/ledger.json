@@ -18,7 +18,7 @@
     "source": "data/backup",
     "outcome": "migrate",
     "status": "verified",
-    "next_action": "Applied the approved GitHub historical data migration: 4,371 records across 24 tables; all counts matched, messages had zero orphan customer links, imported customer search/catalog metadata and temporary catalog CRUD verified."
+    "next_action": "Applied the approved GitHub historical data migration: 4,371 records across 24 tables; all counts matched, messages had zero orphan customer links, imported customer search/catalog metadata and temporary catalog CRUD verified. Uploaded monitoring export merged: all 1,277 source readings verified by content fingerprints, 46 daily rows, 15 coalesced alerts and 28 city classifications across 29 stations; independently generated station IDs mapped to existing provider identities; newer local readings retained."
   },
   {
     "capability": "auth identities",
@@ -88,6 +88,6 @@
     "source": "browser and tests",
     "outcome": "verify",
     "status": "partially_verified",
-    "next_action": "698 tests in 117 files passed after the data migration. Imported customer search and catalog metadata verified on the running app; catalog create/read/update/delete passed with temporary item removed; unsigned bot-message returns 401. Provider delivery, imported-user sign-in and storage-only media remain unchecked."
+    "next_action": "698 tests in 117 files passed after the data migration. Imported customer search and catalog metadata verified on the running app; catalog create/read/update/delete passed with temporary item removed; unsigned bot-message returns 401. Provider delivery, imported-user sign-in and storage-only media remain unchecked. Monitoring upload verified with 26 passing targeted tests and browser station/city checks; no duplicate reading timestamps or missing metadata station references."
   }
 ]

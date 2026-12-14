@@ -10,3 +10,5 @@
 
 - [x] Connect GitHub API and n8n afresh in the new workspace and verify safe reads. Previous workspace connection references are invalid.
 - [ ] Review original open NOC access, classification writes and refresh before changing access boundaries.
+
+- [x] Merge the uploaded December 14 monitoring CSV export, preserve newer readings and existing station identities, and verify station/city display and monitoring tests.

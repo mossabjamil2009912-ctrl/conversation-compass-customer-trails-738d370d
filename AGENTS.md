@@ -34,3 +34,5 @@ use the editor.
 - Keep target TanStack versions and generated Cloud modules; privileged data access uses the managed admin client only in server code, preserving the original access boundaries.
 - Migration readiness is tracked in `.lovable/migrate-external-project/ledger.json`; missing external credentials or data exports must remain explicit.
 - Imported PDF fonts resolve through their asset pointers, including dynamically selected Cairo fonts, so exports do not depend on removed public font binaries.
+
+- Monitoring export merges match stations by provider identity and readings by station/timestamp, not external sequence IDs, to avoid overwriting independently generated local records.

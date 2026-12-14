@@ -1,0 +1,34 @@
+{
+  "source": "مكان_التخزين_الداخلي_٢.zip",
+  "counts": {
+    "monitored_systems": 29,
+    "system_readings": 1277,
+    "system_daily": 46,
+    "system_alerts": 15,
+    "station_noc_metadata": 28
+  },
+  "strategy": "Merge readings by station/timestamp, not imported sequence IDs; retain newer station timestamps and resolved alert states; coalesce an already-open alert by station/kind. Preserve historical readings for unlisted stations. Other tables unchanged.",
+  "status": "verified",
+  "station_id_mapping": {
+    "c78eff1d-5b95-4537-a03c-696e040a08d9": "336ad048-4484-4f09-b342-51c3ef549580",
+    "187ea8e1-6dff-4fb7-9c58-c002c1f34b82": "2f2e3bb7-66b2-4a25-8811-eeef49cb1406"
+  },
+  "verification": {
+    "post_import_counts": {
+      "monitored_systems": 29,
+      "system_readings": 1288,
+      "system_daily": 46,
+      "system_alerts": 15,
+      "station_noc_metadata": 28
+    },
+    "source_readings_verified": 1277,
+    "reading_fingerprints": "All 26 station-group row counts and content fingerprints matched the source export after identity mapping.",
+    "preserved_newer_readings_at_import": 11,
+    "duplicate_station_timestamps": 0,
+    "metadata_missing_stations": 0,
+    "customers_unchanged": 81,
+    "messages_unchanged": 2320,
+    "browser": "29 stations listed; original and remapped city metadata visible; no page errors. Existing live refresh subsequently increased readings to 1309.",
+    "tests": "26 tests in 6 files passed"
+  }
+}

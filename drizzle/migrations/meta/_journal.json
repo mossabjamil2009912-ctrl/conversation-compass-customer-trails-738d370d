@@ -15,6 +15,13 @@
       "when": 1797262494049,
       "tag": "0001_import_actes_historical_github_records",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797263876460,
+      "tag": "0002_merge_actes_monitoring_csv_export",
+      "breakpoints": true
     }
   ]
 }
