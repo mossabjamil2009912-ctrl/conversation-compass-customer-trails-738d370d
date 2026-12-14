@@ -24,6 +24,24 @@ import {
 } from "pdf-lib";
 import { stampWatermark } from "@/lib/pdf-watermark";
 import fontkit from "@pdf-lib/fontkit";
+import font0 from "../../public/fonts/pdf-cairo-ar-r.ttf.asset.json";
+import font1 from "../../public/fonts/pdf-cairo-ar-b.ttf.asset.json";
+import font2 from "../../public/fonts/pdf-cairo-ar-x.ttf.asset.json";
+import font3 from "../../public/fonts/pdf-cairo-la-r.ttf.asset.json";
+import font4 from "../../public/fonts/pdf-cairo-la-b.ttf.asset.json";
+import font5 from "../../public/fonts/pdf-cairo-la-x.ttf.asset.json";
+import font6 from "../../public/fonts/cairo-ar.woff2.asset.json";
+import font7 from "../../public/fonts/cairo-la.woff2.asset.json";
+const cairoPdfFonts: Record<string, string> = {
+  "ar-r": font0.url,
+  "ar-b": font1.url,
+  "ar-x": font2.url,
+  "la-r": font3.url,
+  "la-b": font4.url,
+  "la-x": font5.url,
+};
+const cairoWebFonts = { "cairo-ar.woff2": font6.url, "cairo-la.woff2": font7.url };
+
 
 const PW = 595.28,
   PH = 841.89,
@@ -47,7 +65,7 @@ function loadFontBytes() {
       const got = await Promise.all(
         names.map(
           async (n) =>
-            new Uint8Array(await (await fetch(`/fonts/pdf-cairo-${n}.ttf`)).arrayBuffer()),
+            new Uint8Array(await (await fetch(cairoPdfFonts[n]!)).arrayBuffer()),
         ),
       );
       const { FONT_B64 } = await import("@/lib/report-assets/font");
@@ -80,8 +98,8 @@ async function embedFonts(doc: PDFDocument): Promise<Fonts> {
 
 /** @font-face rules so the hidden frame lays text out with the same Cairo font the PDF embeds. */
 export function cairoFontCss(origin = location.origin) {
-  const ff = (f: string, r: string) =>
-    `@font-face{font-family:Cairo;font-weight:200 1000;font-style:normal;src:url(${origin}/fonts/${f}) format('woff2');unicode-range:${r}}`;
+  const ff = (f: keyof typeof cairoWebFonts, r: string) =>
+    `@font-face{font-family:Cairo;font-weight:200 1000;font-style:normal;src:url(${origin}${cairoWebFonts[f]}) format('woff2');unicode-range:${r}}`;
   return (
     ff(
       "cairo-ar.woff2",

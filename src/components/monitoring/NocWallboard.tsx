@@ -105,7 +105,9 @@ export function NocWallboard({
   }, []);
   useEffect(
     () => () => {
-      void audio.current?.close();
+      const current = audio.current;
+      audio.current = null;
+      if (current && current.state !== "closed") void current.close().catch(() => {});
     },
     [],
   );

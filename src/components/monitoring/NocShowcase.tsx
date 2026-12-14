@@ -67,7 +67,11 @@ function useAmbient() {
   const [on, setOn] = useState(false);
   const ctx = useRef<AudioContext | null>(null);
   const stop = useRef<(() => void) | null>(null);
-  useEffect(() => () => void ctx.current?.close(), []);
+  useEffect(() => () => {
+    const current = ctx.current;
+    ctx.current = null;
+    if (current && current.state !== "closed") void current.close().catch(() => {});
+  }, []);
   const toggle = async () => {
     if (on) {
       stop.current?.();
