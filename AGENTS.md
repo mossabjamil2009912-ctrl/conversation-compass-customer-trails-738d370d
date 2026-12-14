@@ -50,5 +50,6 @@ use the editor.
 
 - NOC map pan/zoom lives in NocMapViewport, transforming terrain and labels together without clipping to the original map box; keep controls above the terrain and compensate pointer deltas for wallboard CSS zoom to preserve touch accuracy.
 - Map palette previews use component-local state and image-only filters; keep the original default until the owner chooses, so labels and telemetry remain unchanged.
+- Keep the wallboard showcase overflow visible and the map above surrounding content, with unrestricted pan offsets; only the outer screen boundary clips, so moving terrain stays visible across the header and cards.
 - Map tools open after a stationary long press (or Enter/Space for keyboard access), never a short tap or drag; cancel pending holds on movement, pointer end and unmount so gestures remain independent.
 - Map point colors use independent component-local state and a scoped CSS variable for dots/pulses only; keep terrain palettes and governorate labels unchanged.

@@ -2282,6 +2282,7 @@ body:has(.noc-tv) {
 .noc-tv .noc-show-scroll {
   flex: 1;
   min-height: 0;
+  overflow: visible;
 }
 .noc-tv .noc-show {
   height: 100%;
@@ -2300,8 +2301,11 @@ body:has(.noc-tv) {
 .noc-tv .noc-show-top {
   grid-template-rows: minmax(0, 1fr);
   container-type: size;
+  position: relative;
+  z-index: 2;
 }
 .noc-tv .noc-show-map {
+  z-index: 2;
   width: min(100%, 150cqh);
   height: auto;
   aspect-ratio: 16 / 9;
@@ -2381,6 +2385,10 @@ body:has(.noc-tv) {
 .noc-show-map[data-map-palette="actes"] img { filter: grayscale(1) contrast(1.15) brightness(1.05) drop-shadow(0 2px 5px rgb(193 42 48 / 0.18)); }
 .noc-show-map[data-map-palette="navy"] img { filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(165deg) brightness(0.88) contrast(1.1); }
 .noc-show-map[data-map-palette="sand"] img { filter: grayscale(1) sepia(0.65) saturate(0.85) brightness(1.15); }
+.noc-show-map[data-map-palette="silver"] img { filter: grayscale(1) contrast(0.3) brightness(1.8) drop-shadow(0 2px 4px rgb(80 95 110 / 0.2)); }
+.noc-show-map[data-map-palette="sky"] img { filter: grayscale(1) sepia(1) saturate(1.8) hue-rotate(155deg) contrast(0.4) brightness(1.7); }
+.noc-show-map[data-map-palette="mint"] img { filter: grayscale(1) sepia(1) saturate(1.4) hue-rotate(90deg) contrast(0.4) brightness(1.7); }
+.noc-show-map[data-map-palette="pearl"] img { filter: grayscale(1) sepia(0.45) contrast(0.3) brightness(1.8) drop-shadow(0 2px 4px rgb(155 128 85 / 0.18)); }
 .noc-map-palette { position: absolute; z-index: 3; top: 0; right: 0; display: grid; gap: 0.25rem; max-width: 100%; padding: 0.45rem 0.6rem; border: 1px solid color-mix(in oklch, var(--actes-ink) 15%, transparent); border-radius: 0.6rem; background: var(--background); color: var(--actes-ink); font-size: 0.8rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
 .noc-map-palette select { font: inherit; color: inherit; background: var(--background); border: 1px solid color-mix(in oklch, var(--actes-ink) 25%, transparent); border-radius: 0.35rem; padding: 0.25rem; }
 .noc-map-palette select:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }

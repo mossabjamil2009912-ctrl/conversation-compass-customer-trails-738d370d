@@ -62,3 +62,20 @@ it("moves with keyboard and resets both position and zoom", () => {
     transform: "translate(0px, 0px) scale(1)",
   });
 });
+it("allows moving beyond the original map width and height", () => {
+  render(<NocMapViewport><span>صنعاء</span></NocMapViewport>);
+  const region = screen.getByRole("region", { name: "تحريك خريطة اليمن" });
+  Object.defineProperty(region, "offsetWidth", { value: 100 });
+  Object.defineProperty(region, "offsetHeight", { value: 60 });
+  for (let i = 0; i < 12; i++) {
+    fireEvent.keyDown(region, { key: "ArrowRight" });
+    fireEvent.keyDown(region, { key: "ArrowUp" });
+  }
+  expect(screen.getByTestId("noc-map-layer")).toHaveStyle({
+    transform: "translate(240px, -240px) scale(1)",
+  });
+  fireEvent.keyDown(region, { key: "Home" });
+  expect(screen.getByTestId("noc-map-layer")).toHaveStyle({
+    transform: "translate(0px, 0px) scale(1)",
+  });
+});

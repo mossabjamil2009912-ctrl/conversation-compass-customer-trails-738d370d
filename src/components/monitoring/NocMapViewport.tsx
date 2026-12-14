@@ -25,8 +25,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
     const previous = pointers.current.get(event.pointerId);
     if (!previous) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const width = event.currentTarget.offsetWidth,
-      height = event.currentTarget.offsetHeight;
+    const width = event.currentTarget.offsetWidth;
     const ratio = rect.width ? width / rect.width : 1;
     const points = [...pointers.current.values()];
     const other = [...pointers.current.entries()].find(([id]) => id !== event.pointerId)?.[1];
@@ -36,8 +35,8 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
       const oldDistance = other ? Math.hypot(previous.x - other.x, previous.y - other.y) : 0;
       const newDistance = other ? Math.hypot(next.x - other.x, next.y - other.y) : 0;
       return {
-        x: clamp(v.x + ((next.x - previous.x) * ratio) / points.length, -width, width),
-        y: clamp(v.y + ((next.y - previous.y) * ratio) / points.length, -height, height),
+        x: v.x + ((next.x - previous.x) * ratio) / points.length,
+        y: v.y + ((next.y - previous.y) * ratio) / points.length,
         scale: oldDistance > 0 ? clamp((v.scale * newDistance) / oldDistance, 0.75, 3) : v.scale,
       };
     });
@@ -83,8 +82,6 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           } else if (event.key === "Escape") {
             setToolsOpen(false);
           }
-          const width = event.currentTarget.offsetWidth,
-            height = event.currentTarget.offsetHeight;
           const deltas: Record<string, number[]> = {
             ArrowLeft: [-20, 0],
             ArrowRight: [20, 0],
@@ -96,8 +93,8 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
             event.preventDefault();
             setView((v) => ({
               ...v,
-              x: clamp(v.x + (delta[0] ?? 0), -width, width),
-              y: clamp(v.y + (delta[1] ?? 0), -height, height),
+              x: v.x + (delta[0] ?? 0),
+              y: v.y + (delta[1] ?? 0),
             }));
           } else if (event.key === "+" || event.key === "=") {
             event.preventDefault();
@@ -158,6 +155,10 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           <option value="actes">٢ — رمادي أكتس</option>
           <option value="navy">٣ — أزرق الألواح</option>
           <option value="sand">٤ — رملي دافئ</option>
+          <option value="silver">٥ — فضي مضيء</option>
+          <option value="sky">٦ — سماوي فاتح</option>
+          <option value="mint">٧ — نعناعي فاتح</option>
+          <option value="pearl">٨ — لؤلؤي دافئ</option>
         </select>
         </label>
         <div className="noc-map-point-colors" role="group" aria-label="لون نقاط المحطات">

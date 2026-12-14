@@ -23,6 +23,7 @@
 - [x] Prepare and verify protected Huawei ordinary-account trial: login and app sync succeeded, 17 stations saved, no provider measurement timestamps returned so no fresh readings fabricated; manual refresh only.
 
 ## Station screen and reports
+- [x] Remove upper wallboard-area clipping and pan limits; header-crossing movement and four additional light palettes verified on desktop/mobile; 14 NOC tests passed.
 - [x] Add yellow, blue, red and white point-color buttons inside the long-press tools; desktop/mobile color switching, independent terrain palette, zoom/reset/hide and unclipped drag verified; 13 NOC tests passed.
 - [x] Remove original map-box clipping and verify desktop/mobile dragging; tools open only after a long press, with palette/zoom/reset/hide checked and 13 NOC tests passed.
 - [x] Add four selectable map-color previews while preserving the current default; desktop/mobile palette switching and zoom/reset checked, 12 NOC tests passed. Final palette awaits the owner's choice.
