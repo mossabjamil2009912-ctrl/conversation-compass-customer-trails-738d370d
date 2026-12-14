@@ -1968,7 +1968,7 @@ body:has(.noc-screen) .app-watermark {
   text-align: inherit;
   border-radius: 0.8rem;
   overflow: hidden;
-  background: var(--background);
+  background: transparent;
   color: var(--foreground);
 }
 /* The showcase cards show the flow diagram alone, without its heading or footnote. */
@@ -2196,9 +2196,28 @@ body:has(.noc-screen) .app-watermark {
   font-size: 3.4rem;
   color: var(--actes-ink);
 }
+/* Wallboard cards carry no white panel: the silver screen shows through, only the brand frame stays. */
 .noc-show-card.noc-glass {
-  background: oklch(1 0 0 / 0.95);
+  background: transparent;
   backdrop-filter: none;
+}
+/* The card's flow keeps the station-page classes, so clear their white fills here too. */
+.noc-show-card .station-screen {
+  background-color: transparent;
+}
+.noc-show-card .station-view .flow-inverter-art,
+.noc-show-card .station-view .flow-production > div {
+  background: transparent;
+}
+/* Without the white panel behind them, the small wallboard labels need more weight to stay readable. */
+.noc-show-card footer,
+.noc-show-card .flow-node-label,
+.noc-show-card .flow-node-sub,
+.noc-show-card .flow-charge-level {
+  color: oklch(0.3 0.012 260);
+}
+.noc-show-card .noc-show-online {
+  color: #15803d;
 }
 .noc-show-card h3 {
   color: var(--actes-ink);
@@ -2359,10 +2378,14 @@ body:has(.noc-tv) {
 .noc-show-flow .flow-compact .flow-scene {
   max-width: none;
 }
-.noc-show-flow .flow-compact .flow-node {
+.noc-show-flow .flow-compact .flow-node,
+.noc-show-flow .flow-compact .flow-inverter-art,
+.noc-show-flow .flow-compact .flow-idle,
+.noc-show-flow .flow-compact .flow-production > div {
   gap: 2px;
   padding: 2px;
   box-shadow: none;
+  background: transparent;
 }
 .noc-show-flow .flow-compact .flow-node-label {
   font-size: 15px;
