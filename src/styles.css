@@ -2330,12 +2330,13 @@ body:has(.noc-tv) {
   margin: 0;
 }
 
-.noc-show-dots .noc-rotation-control {
+.noc-tv .noc-show-dots .noc-rotation-control {
   width: auto;
   height: auto;
   border-radius: 0.5rem;
   padding: 0.25rem 0.6rem;
   color: var(--actes-soft);
+  font-size: 0.8rem;
 }
 .noc-show-card footer { flex-wrap: wrap; }
 .noc-show-card footer time { font-size: 0.75rem; }

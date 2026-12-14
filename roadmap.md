@@ -14,6 +14,6 @@
 - [x] Merge the uploaded December 14 monitoring CSV export, preserve newer readings and existing station identities, and verify station/city display and monitoring tests.
 
 - [x] Allow protected station renaming; verified name persistence/restoration.
-- [ ] Restore working-station rotation in groups of four every ten seconds and verify looping and pause.
+- [x] Restore working-station rotation in groups of four every ten seconds; verified timing, pause and all six groups looping in the browser.
 
-- [ ] Reconnect GitHub API and n8n in the newly moved workspace; earlier connections do not apply.
+- [x] Reconnect GitHub API and n8n in the newly moved workspace; both passed read-only checks, without running or changing workflows.
