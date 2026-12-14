@@ -9,6 +9,7 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 export function NocMapViewport({ children }: { children: ReactNode }) {
   const [view, setView] = useState(initial);
   const [palette, setPalette] = useState("original");
+  const [pointColor, setPointColor] = useState("red");
   const [dragging, setDragging] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -49,7 +50,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
   const zoom = (step: number) =>
     setView((v) => ({ ...v, scale: clamp(Number((v.scale + step).toFixed(2)), 0.75, 3) }));
   return (
-    <div className="noc-show-map" aria-label="خريطة المدن" data-map-palette={palette}>
+    <div className="noc-show-map" aria-label="خريطة المدن" data-map-palette={palette} data-point-color={pointColor}>
       <div
         className={`noc-map-viewport${dragging ? " is-dragging" : ""}`}
         role="region"
@@ -148,7 +149,8 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
       <span className="noc-map-help" id="noc-map-help">
         {toolsOpen ? "اسحب للتحريك · كبّر بإصبعين أو بالأزرار" : "اضغط مطولًا لإظهار الأدوات · اسحب لتحريك الخريطة"}
       </span>
-      {toolsOpen && <label className="noc-map-palette">
+      {toolsOpen && <div className="noc-map-palette">
+        <label>
         <span>نماذج لون الخريطة</span>
         <select value={palette} onChange={(event) => setPalette(event.target.value)}>
           <option value="original">اللون الحالي</option>
@@ -157,7 +159,25 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           <option value="navy">٣ — أزرق الألواح</option>
           <option value="sand">٤ — رملي دافئ</option>
         </select>
-      </label>}
+        </label>
+        <div className="noc-map-point-colors" role="group" aria-label="لون نقاط المحطات">
+          <span>لون نقاط المحطات</span>
+          <div>
+            {[
+              { value: "yellow", name: "أصفر" },
+              { value: "blue", name: "أزرق" },
+              { value: "red", name: "أحمر" },
+              { value: "white", name: "أبيض" },
+            ].map(({ value, name }) => (
+              <button key={value} type="button" data-point-color={value}
+                aria-label={`نقاط ${name}`} aria-pressed={pointColor === value}
+                onClick={() => setPointColor(value)}>
+                <i aria-hidden="true" />{name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>}
     </div>
   );
 }

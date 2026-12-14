@@ -1855,8 +1855,8 @@ body:has(.noc-screen) .app-watermark {
   border: 1px solid oklch(0.45 0.01 260);
 }
 .noc-map-city.is-active i {
-  background: var(--actes-red);
-  box-shadow: 0 0 0 0 var(--actes-red-glow);
+  background: var(--noc-point-color, var(--actes-red));
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--noc-point-color, var(--actes-red)) 45%, transparent);
   animation: noc-city-pulse 1.8s ease-out infinite;
 }
 .noc-map-city.is-active b {
@@ -2384,3 +2384,14 @@ body:has(.noc-tv) {
 .noc-map-palette { position: absolute; z-index: 3; top: 0; right: 0; display: grid; gap: 0.25rem; max-width: 100%; padding: 0.45rem 0.6rem; border: 1px solid color-mix(in oklch, var(--actes-ink) 15%, transparent); border-radius: 0.6rem; background: var(--background); color: var(--actes-ink); font-size: 0.8rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
 .noc-map-palette select { font: inherit; color: inherit; background: var(--background); border: 1px solid color-mix(in oklch, var(--actes-ink) 25%, transparent); border-radius: 0.35rem; padding: 0.25rem; }
 .noc-map-palette select:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }
+.noc-show-map, .noc-map-point-colors button[data-point-color="red"] { --noc-point-color: var(--actes-red); }
+[data-point-color="yellow"] { --noc-point-color: #facc15; }
+[data-point-color="blue"] { --noc-point-color: #2563eb; }
+[data-point-color="white"] { --noc-point-color: #ffffff; }
+.noc-map-palette > label { display: grid; gap: 0.25rem; }
+.noc-map-point-colors { display: grid; gap: 0.3rem; }
+.noc-map-point-colors > div { display: flex; gap: 0.3rem; }
+.noc-map-point-colors button { display: flex; align-items: center; gap: 0.25rem; min-height: 2.5rem; padding: 0.3rem 0.45rem; font: inherit; color: var(--actes-ink); background: var(--background); border: 1px solid color-mix(in oklch, var(--actes-ink) 25%, transparent); border-radius: 0.4rem; }
+.noc-map-point-colors button i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--noc-point-color); border: 1px solid color-mix(in oklch, var(--actes-ink) 40%, transparent); }
+.noc-map-point-colors button[aria-pressed="true"] { border-color: var(--actes-red); outline: 1px solid var(--actes-red); }
+.noc-map-point-colors button:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }
