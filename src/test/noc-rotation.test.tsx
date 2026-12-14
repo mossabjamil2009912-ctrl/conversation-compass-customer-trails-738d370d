@@ -36,6 +36,26 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("station rotation", () => {
+  it.each([3, 4, 5, 6])("displays %i cards per group and rotates after ten seconds", (cardCount) => {
+    render(<NocShowcase summary={summary} cardCount={cardCount} paused={false} live onFocus={() => {}} />);
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(cardCount);
+    advance(9999);
+    expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
+    advance(1);
+    expect(screen.getByRole("heading", { name: `محطة ${cardCount + 1}` })).toBeInTheDocument();
+  });
+  it("starts at the first group and restarts the timer when the count changes", () => {
+    const view = show();
+    advance(15000);
+    expect(screen.getByRole("heading", { name: "محطة 5" })).toBeInTheDocument();
+    view.rerender(<NocShowcase summary={summary} cardCount={6} paused={false} live onFocus={() => {}} />);
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(6);
+    expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
+    advance(9999);
+    expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
+    advance(1);
+    expect(screen.getByRole("heading", { name: "محطة 7" })).toBeInTheDocument();
+  });
   it("pauses rotation while editing and retains slot sizing on the next group", () => {
     show();
     const card = screen.getByLabelText("بطاقة المحطة 1");

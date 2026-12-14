@@ -177,13 +177,15 @@ export function NocShowcase({
   paused,
   live,
   onFocus,
+  cardCount = 4,
 }: {
   summary: Summary;
   paused: boolean;
   live: boolean;
   onFocus: (id: string) => void;
+  cardCount?: number;
 }) {
-  const pages = nocWorkingPages(summary.rows);
+  const pages = nocWorkingPages(summary.rows, cardCount);
   const working = pages.flat();
   const [page, setPage] = useState(0);
   const [editing, setEditingCount] = useState(0);
@@ -191,13 +193,16 @@ export function NocShowcase({
   const [playing, setPlaying] = useState(false);
   const current = pages.length ? page % pages.length : 0;
   useEffect(() => {
+    setPage(0);
+  }, [cardCount]);
+  useEffect(() => {
     setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
   useEffect(() => {
     if (paused || editing || !playing || pages.length < 2) return;
     const id = setInterval(() => setPage((p) => (p + 1) % pages.length), 10_000);
     return () => clearInterval(id);
-  }, [paused, editing, playing, pages.length]);
+  }, [paused, editing, playing, pages.length, cardCount]);
   const total = useCountUp((summary.pv ?? 0) / 1000);
   const ambient = useAmbient();
   const [clock, setClock] = useState(() => new Date());
@@ -273,8 +278,8 @@ export function NocShowcase({
               </div>
             </article></NocEditable>
           </div>
-          <div className="noc-show-cards" aria-label="المحطات العاملة المعروضة">
-            {Array.from({ length: 4 }, (_, index) => {
+          <div className="noc-show-cards" aria-label="المحطات العاملة المعروضة" style={{ gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))` }}>
+            {Array.from({ length: cardCount }, (_, index) => {
               const s = cards[index];
               return <NocEditable key={index} name={`بطاقة المحطة ${index + 1}`} onEditingChange={setEditing}>{s ? <article className={`noc-glass noc-show-card station-${s.brand}`}>
                 <header>

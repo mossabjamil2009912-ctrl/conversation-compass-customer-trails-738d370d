@@ -56,6 +56,7 @@ export function NocWallboard({
     qc = useQueryClient();
   const [paused, setPaused] = useState(false),
     [settings, setSettings] = useState(false),
+    [cardCount, setCardCount] = useState(4),
     [viewport, setViewport] = useState({ fit: 1, width: 1180, height: 820 }),
     [sound, setSound] = useState(false),
     [full, setFull] = useState(false);
@@ -268,6 +269,18 @@ export function NocWallboard({
       )}
       {settings && (
         <section className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+          <label>
+            عدد بطاقات المحطات المعروضة
+            <select
+              value={cardCount}
+              onChange={(e) => setCardCount(Number(e.target.value))}
+            >
+              {[3, 4, 5, 6].map((count) => (
+                <option key={count} value={count}>{count} بطاقات</option>
+              ))}
+            </select>
+          </label>
+          <p>يتغير العدد مباشرة لهذه الجلسة، وتُبدّل المجموعة كل ١٠ ثوانٍ.</p>
           <h2>
             <Settings size={20} /> تصنيف المدن والمنشآت الحيوية
           </h2>
@@ -320,7 +333,7 @@ export function NocWallboard({
           <NocVisibilitySettings stations={q.data.stations} pw={pw} />
         </section>
       )}
-      <NocShowcase summary={summary} paused={paused} live={live.isSuccess} onFocus={setFocused} />
+      <NocShowcase summary={summary} cardCount={cardCount} paused={paused} live={live.isSuccess} onFocus={setFocused} />
       <Dialog
         open={!!selected}
         onOpenChange={(open) => {

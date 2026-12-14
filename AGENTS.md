@@ -39,7 +39,7 @@ use the editor.
 
 - Station renames update only the station display name behind the existing staff password guard, preserving provider identity and telemetry links.
 - Public monitoring and NOC detail views expose the shared name editor but require the staff password to save; invalidate both lists and the NOC after successful edits.
-- The NOC rotates every working station in groups of four every ten seconds, respecting pause and reduced motion; freshness controls live measurements, not inclusion. Card reading timestamps are hidden by owner preference.
+- The NOC rotates working stations every ten seconds with a session-local settings count of 3–6 (default four); use the same count for pagination and grid slots, resetting the page/timer on changes. Respect pause/reduced motion; freshness governs measurements, not inclusion. Hide card reading timestamps.
 
 - Huawei ordinary-account monitoring is an explicit staff-only manual trial; request-scoped cookies stay on the two approved EU5 Huawei hosts, CAPTCHA/rejection is never retried, and public station views use stored readings without logging into Huawei.
 - Huawei readings require provider timestamps and known units; missing channels and unsupported detail tabs stay unavailable rather than inventing measurements.
