@@ -21,3 +21,9 @@
 - [ ] Add Huawei FusionSolar station monitoring for uni002eu5.fusionsolar.huawei.com; blocked on a dedicated Northbound API account with plant/data permissions. Permanent unattended monitoring still requires the official account; the explicitly approved ordinary-account manual trial is separate.
 
 - [x] Prepare and verify protected Huawei ordinary-account trial: login and app sync succeeded, 17 stations saved, no provider measurement timestamps returned so no fresh readings fabricated; manual refresh only.
+
+## Station screen and reports
+- [x] Enlarge the background-free Yemen map between the meters and remove the top calendar date; desktop/mobile preview checked.
+- [x] Arrange station reports with clear RTL measurements, multi-page PDF and ACTES watermark; preview and two-page download checked.
+- [x] Verify preview, PDF export and station rotation; 21 relevant tests passed, large values and multiple-device layout checked.
+- [x] Reconnect GitHub API and n8n after the latest workspace move; read-only checks passed.

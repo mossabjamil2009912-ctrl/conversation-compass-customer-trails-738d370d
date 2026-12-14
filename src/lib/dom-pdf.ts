@@ -42,7 +42,6 @@ const cairoPdfFonts: Record<string, string> = {
 };
 const cairoWebFonts = { "cairo-ar.woff2": font6.url, "cairo-la.woff2": font7.url };
 
-
 const PW = 595.28,
   PH = 841.89,
   MM = 72 / 25.4;
@@ -64,8 +63,7 @@ function loadFontBytes() {
       const names = ["ar-r", "ar-b", "ar-x", "la-r", "la-b", "la-x"];
       const got = await Promise.all(
         names.map(
-          async (n) =>
-            new Uint8Array(await (await fetch(cairoPdfFonts[n]!)).arrayBuffer()),
+          async (n) => new Uint8Array(await (await fetch(cairoPdfFonts[n]!)).arrayBuffer()),
         ),
       );
       const { FONT_B64 } = await import("@/lib/report-assets/font");
@@ -665,6 +663,7 @@ export async function vectorFlowPdf(
     my: number;
     singlePage?: boolean;
     watermark?: boolean;
+    pageNumbers?: boolean;
   },
 ): Promise<Uint8Array> {
   const { frame, d } = await openFrame(o.width, 1200, fullHtml);
@@ -720,6 +719,20 @@ export async function vectorFlowPdf(
       );
     }
     if (o.watermark !== false) await stampWatermark(doc);
+    if (o.pageNumbers) {
+      const font = fonts.la[0]!.pdf;
+      const pages = doc.getPages();
+      pages.forEach((page, index) => {
+        const text = `${index + 1} / ${pages.length}`;
+        page.drawText(text, {
+          x: (PW - font.widthOfTextAtSize(text, 9)) / 2,
+          y: 12,
+          size: 9,
+          font,
+          color: rgb(0.35, 0.35, 0.35),
+        });
+      });
+    }
     return await doc.save();
   } finally {
     frame.remove();

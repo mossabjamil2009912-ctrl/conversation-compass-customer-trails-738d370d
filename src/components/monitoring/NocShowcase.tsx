@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
-import mapImg from "@/assets/yemen_map_glow.webp.asset.json";
+import mapImg from "@/assets/yemen-transparent.png.asset.json";
 import solarImg from "@/assets/solar_farm_sunset.webp.asset.json";
 
 type Summary = ReturnType<typeof nocSummary>;
@@ -194,14 +194,6 @@ export function NocShowcase({
         <section className="noc-show" aria-label="عرض المحطات العاملة">
           <div className="noc-show-clock">
             <span className={live ? "noc-live is-on" : "noc-live"}>Live</span>
-            <span>
-              {new Intl.DateTimeFormat("ar", {
-                timeZone: "Asia/Aden",
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-              }).format(clock)}
-            </span>
             <time dir="ltr">
               {new Intl.DateTimeFormat("en-GB", {
                 timeZone: "Asia/Aden",
@@ -222,7 +214,13 @@ export function NocShowcase({
               <em>طاقة مستدامة .. لحياة أفضل</em>
             </article>
             <div className="noc-show-map" aria-label="خريطة المدن">
-              <img src={mapImg.url} alt="خريطة اليمن ومحطات أكتس" width={1472} height={1104} />
+              <img
+                src={mapImg.url}
+                alt="خريطة اليمن ومحطات أكتس"
+                width={1448}
+                height={1086}
+                fetchPriority="high"
+              />
               {CITY_POINTS.map(([name, x, y]) => {
                 const hits = activeCities.filter((c) => c.point === name);
                 const active = hits.length > 0;

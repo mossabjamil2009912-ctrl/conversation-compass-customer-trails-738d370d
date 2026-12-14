@@ -42,3 +42,6 @@ use the editor.
 
 - Huawei ordinary-account monitoring is an explicit staff-only manual trial; request-scoped cookies stay on the two approved EU5 Huawei hosts, CAPTCHA/rejection is never retried, and public station views use stored readings without logging into Huawei.
 - Huawei readings require provider timestamps and known units; missing channels and unsupported detail tabs stay unavailable rather than inventing measurements.
+
+- Station report presentation isolates RTL labels from LTR values and allows multi-page exports with page numbering and ACTES watermarks; never squeeze growing device lists onto one page.
+- The NOC map uses a transparent asset with its original aspect ratio and city coordinates, contained between the meters; omit only the top calendar date, retaining measurement times.

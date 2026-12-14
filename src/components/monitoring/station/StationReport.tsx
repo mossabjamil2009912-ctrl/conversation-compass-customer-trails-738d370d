@@ -67,6 +67,7 @@ function ReportBody({
   );
   return (
     <article className="station-report" dir="rtl">
+      <img className="report-watermark" src={logo} alt="" aria-hidden="true" />
       <header>
         <div>
           <p className="report-eyebrow">ACTES · متابعة أنظمة الطاقة</p>
@@ -169,14 +170,7 @@ function ReportBody({
               <p>لا توجد تنبيهات نشطة</p>
             ) : (
               <>
-                <p>
-                  {alarms
-                    .slice(0, 3)
-                    .map((a) => a.message)
-                    .join(" · ")
-                    .slice(0, 280)}
-                </p>
-                {alarms.length > 3 && <p>وبقية التنبيهات متاحة في شاشة المحطة.</p>}
+                <p>{alarms.map((a) => a.message).join(" · ")}</p>
               </>
             )}
           </div>
@@ -200,7 +194,7 @@ function ReportBody({
       </div>
       <footer>
         <span>«—» تعني غير متاح، وليس صفراً · الحالة تخص وقت القراءة</span>
-        <span>إعداد {preparedAt} · صفحة 1 / 1</span>
+        <span>إعداد {preparedAt}</span>
       </footer>
     </article>
   );
@@ -264,7 +258,7 @@ function reportCss() {
     }
   }
   return `:root{${tokens}--flow-glass:var(--card);--flow-shadow:none}*{box-sizing:border-box}body{margin:0;color:var(--foreground);background:var(--background);font-family:Cairo,sans-serif;letter-spacing:0}${flow.join("\n")}
-.inverter-readings h3{font-size:13px;margin:0 0 6px}.inverter-readings>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inverter-reading{border:1px solid var(--border);border-radius:6px;padding:8px}.inverter-reading>div:first-child{display:flex;justify-content:space-between;gap:8px}.inverter-reading>div:first-child b,.inverter-reading>div:first-child span{display:block;font-size:10px;overflow-wrap:anywhere}.inverter-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.inverter-values span{display:block;font-size:9px;color:var(--muted-foreground)}.inverter-values b{display:block;font-size:12px;text-align:right}.inverter-readings p{font-size:9px}.station-report{width:840px;padding:22px 28px;background:var(--card)}header{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:3px solid var(--primary);padding-bottom:14px}header>div{min-width:0}header img{width:128px;height:76px;object-fit:contain;flex-shrink:0}h1{font-size:26px;line-height:1.4;margin:2px 0 8px;font-weight:800}h2{font-size:15px;line-height:1.5;margin:0 0 8px;font-weight:800}header h2{font-size:19px}p{font-size:12px;line-height:1.7;margin:3px 0;overflow-wrap:anywhere}.report-eyebrow{font-size:10px;font-weight:700;color:var(--primary)}.report-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 0}.report-meta span,.report-grid span,.report-highlights span{display:block;font-size:11px;color:var(--muted-foreground)}.report-meta b{display:block;font-size:13px;text-align:right;margin-top:3px}.report-status{display:flex;align-items:center;gap:16px;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:14px}.report-status b{font-size:16px}.report-status-ok{color:var(--flow-battery);background:color-mix(in srgb,var(--flow-battery) 9%,var(--card))}.report-status-alert{color:var(--destructive);background:var(--muted)}.report-status-offline{color:var(--muted-foreground);background:var(--muted)}.report-overview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin-bottom:18px}.report-flow{border:1px solid var(--border);border-radius:10px;padding:12px}.flow-scene{max-width:310px;margin:0 auto}.flow-heading{padding:0 0 8px;font-size:13px}.flow-heading-note{font-size:10px}.flow-node-value{font-size:19px;font-weight:800}.flow-node-label{font-size:13px;font-weight:700;color:var(--foreground)}.flow-node,.flow-inverter-art{box-shadow:none;background:var(--card)}.flow-summary{margin-top:8px;padding-top:8px;font-size:11px}.flow-summary .flow-readings{display:none}.flow-source-list{padding:3px 0}.report-highlights{display:grid;gap:7px}.report-highlights>div{border-bottom:1px solid var(--border);padding:4px 0 8px}.report-highlights b{display:block;font-size:22px;line-height:1.4;text-align:right;margin-top:3px}.report-highlights>div:last-child b{font-size:14px}.report-note{font-size:10px;color:var(--muted-foreground);margin:12px 0}.report-alerts{border:1px solid var(--border);background:var(--muted);padding:8px;border-radius:6px}.report-alerts p{font-size:11px}.report-block{margin-bottom:14px}.report-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.report-grid-five{grid-template-columns:repeat(5,minmax(0,1fr))}.report-grid>div{padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card)}.report-grid b{display:block;font-size:15px;font-weight:800;text-align:right;margin-top:3px}footer{display:flex;justify-content:space-between;gap:12px;font-size:9px;border-top:2px solid var(--primary);padding-top:10px;color:var(--muted-foreground)}@media(prefers-reduced-motion:reduce){.flow-particle{display:none}}
+.inverter-readings h3{font-size:13px;margin:0 0 6px}.inverter-readings>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inverter-reading{border:1px solid var(--border);border-radius:6px;padding:8px}.inverter-reading>div:first-child{display:flex;justify-content:space-between;gap:8px}.inverter-reading>div:first-child b,.inverter-reading>div:first-child span{display:block;font-size:10px;overflow-wrap:anywhere}.inverter-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}.inverter-values span{display:block;font-size:11px;line-height:1.7;color:var(--muted-foreground)}.inverter-values b{display:block;font-size:15px;line-height:1.7;text-align:right;margin-top:4px;white-space:nowrap}.inverter-readings p{font-size:9px}.station-report{position:relative;isolation:isolate;width:840px;padding:28px 32px;background:var(--card)}.report-watermark{position:absolute;left:25%;top:32%;width:50%;height:220px;object-fit:contain;opacity:0.055;z-index:-1;pointer-events:none}header{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:3px solid var(--primary);padding-bottom:14px}header>div{min-width:0}header img{width:128px;height:76px;object-fit:contain;flex-shrink:0}h1{font-size:26px;line-height:1.4;margin:2px 0 8px;font-weight:800}h2{font-size:15px;line-height:1.5;margin:0 0 8px;font-weight:800}header h2{font-size:19px}p{font-size:12px;line-height:1.7;margin:3px 0;overflow-wrap:anywhere}.report-eyebrow{font-size:10px;font-weight:700;color:var(--primary)}.report-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 0}.report-meta span,.report-grid span,.report-highlights span{display:block;font-size:11px;color:var(--muted-foreground)}.report-meta b{display:block;font-size:13px;text-align:right;margin-top:3px}.report-status{display:flex;align-items:center;gap:16px;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:14px}.report-status b{font-size:16px}.report-status-ok{color:var(--flow-battery);background:color-mix(in srgb,var(--flow-battery) 9%,var(--card))}.report-status-alert{color:var(--destructive);background:var(--muted)}.report-status-offline{color:var(--muted-foreground);background:var(--muted)}.report-overview{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-bottom:22px}.report-flow{border:1px solid var(--border);border-radius:10px;padding:12px}.flow-scene{max-width:420px;margin:0 auto}.flow-heading{padding:0 0 8px;font-size:13px}.flow-heading-note{font-size:10px}.flow-node-value{font-size:14px;line-height:1.5;font-weight:800;white-space:nowrap}.flow-node-label{line-height:1.5}.flow-node{gap:3px;padding:4px 2px}.flow-node-sub{font-size:10px;line-height:1.5}.flow-charge-level{font-size:9px;gap:2px}.flow-charge-level b{font-size:11px}.flow-node-label{font-size:13px;font-weight:700;color:var(--foreground)}.flow-node,.flow-inverter-art{box-shadow:none;background:var(--card)}.flow-summary{margin-top:8px;padding-top:8px;font-size:11px}.flow-summary .flow-readings{display:none}.flow-source-list{padding:3px 0}.report-highlights{display:grid;gap:7px}.report-highlights>div{border-bottom:1px solid var(--border);padding:4px 0 8px}.report-highlights b{display:block;font-size:22px;line-height:1.4;text-align:right;margin-top:3px}.report-highlights>div:last-child b{font-size:14px}.report-note{font-size:10px;color:var(--muted-foreground);margin:12px 0}.report-alerts{border:1px solid var(--border);background:var(--muted);padding:8px;border-radius:6px}.report-alerts p{font-size:11px}.report-block{margin-bottom:22px}.report-grid>div,.report-meta>div,.inverter-values>div{min-width:0}.report-grid span,.report-meta span{line-height:1.8;overflow-wrap:anywhere}.report-meta b{line-height:1.7}.report-flow,.report-grid>div{background:transparent}.inverter-reading{break-inside:avoid}.report-status span{line-height:1.8}.report-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.report-grid-five{grid-template-columns:repeat(3,minmax(0,1fr))}.report-grid>div{padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card)}.report-grid b{display:block;font-size:17px;font-weight:800;line-height:1.7;text-align:right;margin-top:8px;white-space:nowrap}footer{display:flex;justify-content:space-between;gap:12px;font-size:9px;border-top:2px solid var(--primary);padding-top:10px;color:var(--muted-foreground)}@media(prefers-reduced-motion:reduce){.flow-particle{display:none}}
 `;
 }
 
@@ -316,17 +310,19 @@ export function StationReport({
         const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${cairoFontCss()}${reportCss()}</style></head><body>${markup}</body></html>`;
         if (!dead) setPreview(html);
         const pdfHtml = html
+          .replace(/<img[^>]*class="report-watermark"[^>]*>/g, "")
           .replace("</style>", ".flow-particle{display:none}*{animation:none!important}</style>")
           .replace(/<animateMotion[^>]*><\/animateMotion>/g, "");
         const blob = pdfBlob(
           await vectorFlowPdf(pdfHtml, {
             width: 840,
             root: ".station-report",
-            breakAt: ".report-block",
+            breakAt: ".report-block, .inverter-reading, .report-overview",
             mx: 8,
-            my: 8,
-            singlePage: true,
-            watermark: false,
+            my: 12,
+            singlePage: false,
+            watermark: true,
+            pageNumbers: true,
           }),
         );
         if (dead) return;
