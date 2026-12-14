@@ -36,6 +36,18 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("station rotation", () => {
+  it("pauses rotation while editing and retains slot sizing on the next group", () => {
+    show();
+    const card = screen.getByLabelText("بطاقة المحطة 1");
+    fireEvent.keyDown(card, { key: "Enter" });
+    fireEvent.click(screen.getByRole("button", { name: "تكبير بطاقة المحطة 1" }));
+    advance(20000);
+    expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "إنهاء التعديل" }));
+    advance(10000);
+    expect(screen.getByRole("heading", { name: "محطة 5" })).toBeInTheDocument();
+    expect(screen.getByLabelText("بطاقة المحطة 1")).toHaveStyle({ transform: "translate(0px, 0px) scale(1.1)" });
+  });
   it("excludes hidden cards from every group and restores them without losing totals", () => {
     const sample = stations.map((s, i) => ({ ...s, hidden: i === 0 }));
     const hiddenSummary = nocSummary(sample, now);

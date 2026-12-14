@@ -42,3 +42,5 @@
 
 - [x] Add persistent station-card visibility controls in NOC settings; desktop/mobile hide, reload and restore verified, preserving monitoring and totals.
 - [x] Remove map gesture-help text; desktop/mobile map tools and zoom verified.
+
+- [x] Replace the wallboard feeding meter with instantaneous PV production; independent session-local long-press movement/sizing verified on desktop/mobile, with editing pause, slot-size retention and map controls.

@@ -54,3 +54,6 @@ use the editor.
 - Map tools open after a stationary long press (or Enter/Space for keyboard access), never a short tap or drag; cancel pending holds on movement, pointer end and unmount so gestures remain independent.
 - Map point colors use independent component-local state and a scoped CSS variable for dots/pulses only; keep terrain palettes and governorate labels unchanged.
 - NOC card visibility is stored in station_noc_metadata.hidden and filters only nocWorkingPages; retain all stations in settings and totals, and verify staff credentials in visibility writes to prevent public visitors altering the wallboard.
+
+- NocEditable clones original wallboard grid elements for session-local movement/scaling; slot-based card transforms survive rotation, editing pauses rotation, and controls render outside canvas zoom.
+- The instantaneous production meter displays summary.pv only, in MW, with unavailable data shown as a dash; never substitute load.

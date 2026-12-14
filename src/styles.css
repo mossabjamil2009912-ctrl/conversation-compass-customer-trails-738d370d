@@ -2414,3 +2414,14 @@ body:has(.noc-tv) {
 .noc-map-point-colors button i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--noc-point-color); border: 1px solid color-mix(in oklch, var(--actes-ink) 40%, transparent); }
 .noc-map-point-colors button[aria-pressed="true"] { border-color: var(--actes-red); outline: 1px solid var(--actes-red); }
 .noc-map-point-colors button:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }
+
+/* Session-local wallboard presentation tools, outside the scaled canvas. */
+.noc-editable { touch-action: none; transform-origin: center; }
+.noc-editable.is-editing { position: relative; z-index: 6; outline: 2px dashed var(--actes-red); cursor: move; user-select: none; }
+.noc-element-tools { position: fixed; z-index: 100; bottom: 1rem; left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 24px)); max-height: 75dvh; overflow-y: auto; border-radius: 16px; padding: 16px; background: var(--background); color: var(--foreground); border: 2px solid var(--primary); box-shadow: 0 8px 32px #0005; display: grid; gap: 10px; font-size: 14px; }
+.noc-element-tools label { display: flex; align-items: center; gap: 10px; }
+.noc-element-tools input { min-width: 0; flex: 1; }
+.noc-element-tools input[type="number"] { width: 100px; border: 1px solid var(--border); border-radius: 6px; padding: 5px; }
+.noc-element-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.noc-element-tools button { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--muted); color: var(--foreground); min-width: 40px; }
+.noc-element-tools p { margin: 0; font-size: 12px; }

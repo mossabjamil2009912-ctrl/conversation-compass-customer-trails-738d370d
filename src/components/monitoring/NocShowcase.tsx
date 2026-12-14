@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
 import { NocMapViewport } from "./NocMapViewport";
+import { NocEditable } from "./NocEditable";
 import mapImg from "@/assets/yemen-transparent.png.asset.json";
 import solarImg from "@/assets/solar_farm_sunset.webp.asset.json";
 
@@ -185,17 +186,19 @@ export function NocShowcase({
   const pages = nocWorkingPages(summary.rows);
   const working = pages.flat();
   const [page, setPage] = useState(0);
+  const [editing, setEditingCount] = useState(0);
+  const setEditing = useCallback((open: boolean) => setEditingCount(n => Math.max(0, n + (open ? 1 : -1))), []);
   const [playing, setPlaying] = useState(false);
   const current = pages.length ? page % pages.length : 0;
   useEffect(() => {
     setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
   useEffect(() => {
-    if (paused || !playing || pages.length < 2) return;
+    if (paused || editing || !playing || pages.length < 2) return;
     const id = setInterval(() => setPage((p) => (p + 1) % pages.length), 10_000);
     return () => clearInterval(id);
-  }, [paused, playing, pages.length]);
-  const total = useCountUp((summary.load ?? summary.pv ?? 0) / 1000);
+  }, [paused, editing, playing, pages.length]);
+  const total = useCountUp((summary.pv ?? 0) / 1000);
   const ambient = useAmbient();
   const [clock, setClock] = useState(() => new Date());
   useEffect(() => {
@@ -211,26 +214,26 @@ export function NocShowcase({
       <div className="noc-show-scroll">
         <section className="noc-show" aria-label="عرض المحطات العاملة">
           <div className="noc-show-clock">
-            <span className={live ? "noc-live is-on" : "noc-live"}>Live</span>
-            <time dir="ltr">
+            <NocEditable name="Live" onEditingChange={setEditing}><span className={live ? "noc-live is-on" : "noc-live"}>Live</span></NocEditable>
+            <NocEditable name="الوقت" onEditingChange={setEditing}><time dir="ltr">
               {new Intl.DateTimeFormat("en-GB", {
                 timeZone: "Asia/Aden",
                 hour: "2-digit",
                 minute: "2-digit",
                 second: "2-digit",
               }).format(clock)}
-            </time>
+            </time></NocEditable>
           </div>
           <div className="noc-show-top">
-            <article className="noc-glass noc-show-total">
+            <NocEditable name="القدرة الإنتاجية اللحظية" onEditingChange={setEditing}><article className="noc-glass noc-show-total">
               <span>
-                <Zap size={34} className="noc-bolt" /> إجمالي القدرة المغذية الآن
+                <Zap size={34} className="noc-bolt" /> القدرة الإنتاجية اللحظية
               </span>
               <strong>
-                <bdi>{total.toFixed(2)}</bdi> <small>MW</small>
+                <bdi>{summary.pv == null ? "—" : total.toFixed(2)}</bdi> <small>MW</small>
               </strong>
               <em>طاقة مستدامة .. لحياة أفضل</em>
-            </article>
+            </article></NocEditable>
             <NocMapViewport>
               <img
                 src={mapImg.url}
@@ -256,7 +259,7 @@ export function NocShowcase({
                 );
               })}
             </NocMapViewport>
-            <article className="noc-glass noc-show-solar">
+            <NocEditable name="إنتاج الطاقة اليوم" onEditingChange={setEditing}><article className="noc-glass noc-show-solar">
               <img src={solarImg.url} alt="" width={1200} height={675} loading="lazy" />
               <div>
                 <span>
@@ -268,11 +271,12 @@ export function NocShowcase({
                 </strong>
                 {summary.daily == null && <p>لا توجد قراءات اليوم</p>}
               </div>
-            </article>
+            </article></NocEditable>
           </div>
-          <div className="noc-show-cards" key={current} aria-label="المحطات العاملة المعروضة">
-            {cards.map((s) => (
-              <article key={s.id} className={`noc-glass noc-show-card station-${s.brand}`}>
+          <div className="noc-show-cards" aria-label="المحطات العاملة المعروضة">
+            {Array.from({ length: 4 }, (_, index) => {
+              const s = cards[index];
+              return <NocEditable key={index} name={`بطاقة المحطة ${index + 1}`} onEditingChange={setEditing}>{s ? <article className={`noc-glass noc-show-card station-${s.brand}`}>
                 <header>
                   <MapPin size={18} />
                   <h3>{s.name}</h3>
@@ -300,8 +304,8 @@ export function NocShowcase({
                   </span>
                   <span>{s.city || "مدينة غير مصنفة"}</span>
                 </footer>
-              </article>
-            ))}
+              </article> : <article style={{ display: "none" }} />}</NocEditable>;
+            })}
             {!cards.length && (
               <p className="noc-show-empty">
                 {live
@@ -334,7 +338,7 @@ export function NocShowcase({
               </button>
             </div>
           )}
-          <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
+          <NocEditable name="شريط التنبيهات" onEditingChange={setEditing}><div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
             <b>
               <TriangleAlert size={22} /> تنبيهات هامة
             </b>
@@ -347,7 +351,7 @@ export function NocShowcase({
                   : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
               </span>
             </div>
-          </div>
+          </div></NocEditable>
         </section>
       </div>
     </>

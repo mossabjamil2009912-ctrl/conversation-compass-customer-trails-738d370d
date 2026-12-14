@@ -24,6 +24,7 @@ import { nocSummary, type NocStation } from "@/lib/noc";
 import logo from "@/assets/actes-station-default.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
+import { NocEditable } from "./NocEditable";
 import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -202,17 +203,17 @@ export function NocWallboard({
       data-motion={motion}
     >
       <header className="noc-tv-header">
-        <div className="noc-tv-brand">
+        <NocEditable name="شعار أكتس"><div className="noc-tv-brand">
           <img src={logo.url} width={150} height={88} alt="أكتس ACTES" fetchPriority="high" />
           <div>
             <h1 className="sr-only">شاشة المحطات</h1>
           </div>
-        </div>
-        <div className="noc-tv-slogan">
+        </div></NocEditable>
+        <NocEditable name="عبارة الطاقة النظيفة"><div className="noc-tv-slogan">
           <b>نحو مستقبل بالطاقة النظيفة</b>
           <span dir="ltr">Powering The Future</span>
-        </div>
-        <div className="noc-tv-tools">
+        </div></NocEditable>
+        <NocEditable name="أزرار الشاشة"><div className="noc-tv-tools">
           <button
             aria-label="تحديث الآن"
             disabled={live.isFetching}
@@ -258,7 +259,7 @@ export function NocWallboard({
           >
             <LogOut size={15} />
           </button>
-        </div>
+        </div></NocEditable>
       </header>
       {(message || live.isError) && (
         <p className="noc-notice" role="status">
