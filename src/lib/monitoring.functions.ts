@@ -19,7 +19,7 @@ async function admin(pw: string) {
   if (!validCustomerSettingsPassword(pw, process.env["DASHBOARD_PASSWORD"]))
     throw new Error("كلمة المرور غير صحيحة");
 }
-const BrandZ = z.enum(["deye", "solis"]);
+const BrandZ = z.enum(["deye", "solis", "huawei"]);
 const Link = z.object({
   pw: Pw,
   brand: BrandZ,
@@ -227,6 +227,19 @@ export const adminSyncDeye = createServerFn({ method: "POST" })
     return syncBrand("deye");
   });
 
+/** Explicit staff-only ordinary-account trial. No background retries. */
+export const adminSyncHuawei = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({ pw: Pw }).parse(d))
+  .handler(async ({ data }) => {
+    await admin(data.pw);
+    try {
+      const { huaweiSync } = await import("./telemetry/huawei.server");
+      return { ok: true as const, ...(await huaweiSync()) };
+    } catch (e) {
+      return { ok: false as const, error: e instanceof Error ? e.message : "تعذر الاتصال بهواوي" };
+    }
+  });
+
 /** Shared station view. Staff pass the dashboard password; customers only reach systems on their own phone. */
 export const stationView = createServerFn({ method: "POST" })
   .inputValidator((d) =>
@@ -268,6 +281,10 @@ export const stationView = createServerFn({ method: "POST" })
         throw new Error("غير مصرح");
     }
     try {
+      if (sys.brand === "huawei") {
+        const { huaweiStoredView } = await import("./telemetry/huawei-view.server");
+        return huaweiStoredView(data.systemId, data.part);
+      }
       if (sys.brand === "deye") {
         const { deyeView } = await import("./telemetry/deye-view.server");
         const result = await deyeView(

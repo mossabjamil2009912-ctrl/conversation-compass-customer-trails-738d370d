@@ -14,6 +14,7 @@ vi.mock("@/lib/monitoring.functions", () => ({
   adminSystems: api.admin,
   adminSyncSolis: api.sync,
   adminSyncDeye: api.sync,
+  adminSyncHuawei: api.sync,
   adminLinkCustomer: api.mutation,
   adminRemoveSystem: api.mutation,
   adminSaveSystem: api.mutation,

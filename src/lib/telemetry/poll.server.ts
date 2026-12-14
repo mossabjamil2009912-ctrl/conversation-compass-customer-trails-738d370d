@@ -12,6 +12,12 @@ export async function readSystem(
   stationId: string,
   serial: string,
 ): Promise<Reading> {
+  if (brand === "huawei") {
+    const { HuaweiClient } = await import("./huawei.server");
+    const client = new HuaweiClient();
+    await client.login();
+    return client.reading(stationId);
+  }
   if (brand === "solis") {
     const m = await import("./solis.server");
     return serial ? m.solisReading(serial) : m.solisStationReading(stationId);
@@ -33,6 +39,7 @@ export async function pollAll() {
     .from("monitored_systems")
     .select("*")
     .eq("active", true)
+    .neq("brand", "huawei") // Ordinary-account trial runs manually, never via unattended login.
     .limit(500);
   const now = new Date().toISOString();
   let ok = 0,

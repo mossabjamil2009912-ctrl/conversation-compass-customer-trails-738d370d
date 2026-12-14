@@ -44,6 +44,9 @@ vi.mock("@/lib/telemetry/solis.server", () => ({
     lng: 44,
   }),
 }));
+vi.mock("@/lib/telemetry/huawei-view.server", () => ({
+  huaweiStoredView: async () => ({ ok: true, overview: { name: "Huawei", powerKw: null, address: "", lat: null, lng: null } }),
+}));
 vi.mock("@/lib/telemetry/deye-view.server", () => ({
   deyeView: async () => ({ ok: true, overview: { name: "Deye", powerKw: null } }),
 }));
@@ -53,6 +56,7 @@ import {
   adminRemoveSystem,
   adminSaveSystem,
   adminSyncSolis,
+  adminSyncHuawei,
   adminSystems,
 } from "@/lib/monitoring.functions";
 // The server builder is mocked to expose handler bodies for permission tests.
@@ -105,7 +109,13 @@ describe("password-free station monitoring", () => {
       invoke(stationView, { publicRead: true, systemId: "id", part: "overview" }),
     ).rejects.toThrow("غير مصرح");
   });
-  it.each([adminRemoveSystem, adminSaveSystem, adminSyncSolis, adminSystems])(
+  it("reads Huawei through stored data under the same active-station access boundary", async () => {
+    state.brand = "huawei";
+    await expect(invoke(stationView, { publicRead: true, systemId: "id", part: "overview" })).resolves.toEqual({ok:true,overview:{name:"Huawei",powerKw:null,address:"",lat:null,lng:null}});
+    state.active = false;
+    await expect(invoke(stationView, { publicRead: true, systemId: "id", part: "overview" })).rejects.toThrow("غير مصرح");
+  });
+  it.each([adminRemoveSystem, adminSaveSystem, adminSyncSolis, adminSyncHuawei, adminSystems])(
     "keeps staff operations protected before database access",
     async (fn) => {
       await expect(invoke(fn, { pw: "" })).rejects.toThrow("كلمة المرور غير صحيحة");

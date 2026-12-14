@@ -18,4 +18,6 @@
 
 - [x] Reconnect GitHub API and n8n in the newly moved workspace; both passed read-only checks, without running or changing workflows.
 
-- [ ] Add Huawei FusionSolar station monitoring for uni002eu5.fusionsolar.huawei.com; blocked on a dedicated Northbound API account with plant/data permissions. Owner confirmed supplied credentials are for an ordinary login; do not use or guess them for API authentication.
+- [ ] Add Huawei FusionSolar station monitoring for uni002eu5.fusionsolar.huawei.com; blocked on a dedicated Northbound API account with plant/data permissions. Permanent unattended monitoring still requires the official account; the explicitly approved ordinary-account manual trial is separate.
+
+- [x] Prepare and verify protected Huawei ordinary-account trial: login and app sync succeeded, 17 stations saved, no provider measurement timestamps returned so no fresh readings fabricated; manual refresh only.

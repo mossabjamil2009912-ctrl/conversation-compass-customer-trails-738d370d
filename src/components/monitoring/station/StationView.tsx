@@ -73,7 +73,7 @@ export function StationView({
   portalToken,
   serviceAction,
 }: {
-  brand?: "solis" | "deye";
+  brand?: "solis" | "deye" | "huawei";
   systemId: string;
   pw?: string;
   name: string;
@@ -84,7 +84,7 @@ export function StationView({
   portalToken?: string;
   serviceAction?: React.ReactNode;
 }) {
-  const source = brand === "deye" ? "Deye Cloud" : "SolisCloud";
+  const source = brand === "huawei" ? "Huawei FusionSolar (تحديث يدوي تجريبي)" : brand === "deye" ? "Deye Cloud" : "SolisCloud";
   const [tab, setTab] = useState<Tab>("overview");
   useBackLayer(tab !== "overview", () => setTab("overview"));
   const fn = useServerFn(stationView);

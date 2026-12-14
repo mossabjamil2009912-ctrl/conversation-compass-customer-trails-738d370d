@@ -825,6 +825,11 @@ body:has(.energy-flow) .app-watermark img {
   --station-brand-soft: var(--station-deye-soft);
   --station-brand-line: var(--station-deye-line);
 }
+.station-huawei {
+  --station-brand: var(--destructive);
+  --station-brand-soft: color-mix(in srgb, var(--destructive) 10%, var(--card));
+  --station-brand-line: var(--border);
+}
 .station-view {
   --primary: var(--station-brand);
   --ring: var(--station-brand);

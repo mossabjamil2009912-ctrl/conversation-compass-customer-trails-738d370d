@@ -1,3 +1,4 @@
+import { stationBrand } from "@/lib/telemetry/types";
 import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { readStationPortal } from "@/lib/station-portal.functions";
@@ -94,7 +95,7 @@ function Portal() {
           <StationView
             systemId={station.id}
             name={station.name}
-            brand={station.brand === "deye" ? "deye" : "solis"}
+            brand={stationBrand(station.brand)}
             tariff={0}
             expectedDaily={station.expectedDaily}
             portalToken={token}

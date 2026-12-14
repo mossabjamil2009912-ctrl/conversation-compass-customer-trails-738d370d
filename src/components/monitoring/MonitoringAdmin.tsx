@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   adminSyncDeye,
+  adminSyncHuawei,
   adminSyncSolis,
   adminRemoveSystem,
   adminSaveSystem,
@@ -13,7 +14,7 @@ import {
   adminTestSystem,
   publicSystems,
 } from "@/lib/monitoring.functions";
-import { BRANDS, type Brand } from "@/lib/telemetry/types";
+import { BRANDS, stationBrand, brandLabel, type Brand } from "@/lib/telemetry/types";
 import { useBackLayer } from "@/lib/use-back-layer";
 import { StationNameEditor } from "./StationNameEditor";
 import { StationCustomerLink } from "./StationCustomerLink";
@@ -45,8 +46,10 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     save = useServerFn(adminSaveSystem),
     remove = useServerFn(adminRemoveSystem),
     sync = useServerFn(adminSyncSolis),
-    syncDeye = useServerFn(adminSyncDeye);
+    syncDeye = useServerFn(adminSyncDeye),
+    syncHuawei = useServerFn(adminSyncHuawei);
   const [syncMsg, setSyncMsg] = useState("");
+  const [huaweiMsg, setHuaweiMsg] = useState("");
   const publicList = useServerFn(publicSystems);
   const q = useQuery({
     queryKey: [readOnly ? "public-systems" : "admin-systems"],
@@ -127,6 +130,15 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     refetchInterval: 180_000,
     staleTime: 170_000,
   });
+  const huaweiTrial = useMutation({
+    mutationFn: () => syncHuawei({ data: { pw } }),
+    onSuccess: (result) => {
+      setHuaweiMsg(result.ok ? `هواوي: ${result.total} محطة، ${result.added} جديدة، ${result.readings} قراءة مؤرخة، ${result.missing} دون قراءة مكتملة. المحطات بلا وقت قياس لا تُعرض كقراءات حديثة؛ تجدها ضمن متوقفة` : result.error);
+      void qc.invalidateQueries({ queryKey: ["admin-systems"] });
+    },
+    onError: (e) => setHuaweiMsg(e instanceof Error ? e.message : "تعذر فحص هواوي"),
+    retry: false,
+  });
   const d = q.data;
   const stateOf = (id: string, seen: string | null): Filter => {
     const reading = d?.latest.find((r) => r.system_id === id);
@@ -170,7 +182,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
       setForm({ ...form, [k]: e.target.value });
   return (
     <div dir="rtl" className="station-screen mx-auto grid w-full max-w-2xl gap-3 p-3 lg:max-w-none">
-      <div role="group" aria-label="الماركة" className="grid grid-cols-3 gap-2">
+      <div role="group" aria-label="الماركة" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Button
           variant="outline"
           type="button"
@@ -185,14 +197,14 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
           <span dir="ltr">All</span>
           <span className="text-xs">{d?.systems.length ?? 0}</span>
         </Button>
-        {(["solis", "deye"] as Brand[]).map((b) => {
+        {(["solis", "deye", "huawei"] as Brand[]).map((b) => {
           const n = (d?.systems ?? []).filter((s) => s.brand === b).length;
           return (
             <Button
               variant="outline"
               key={b}
               type="button"
-              aria-label={b === "solis" ? "Solis" : "Deye"}
+              aria-label={brandLabel(b)}
               aria-pressed={brandF === b}
               onClick={() => {
                 setBrandF(b);
@@ -200,7 +212,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
               }}
               className={`station-${b} station-brand-filter h-9 min-w-0 gap-1.5 rounded-xl border-2 px-2 text-sm font-bold`}
             >
-              <span dir="ltr">{b === "solis" ? "Solis" : "Deye"}</span>
+              <span dir="ltr">{brandLabel(b)}</span>
               <span className="station-brand-count rounded-full px-1.5 text-xs">{n}</span>
             </Button>
           );
@@ -248,6 +260,15 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
           ))}
         </div>
       )}
+      {!readOnly && (
+        <section className="grid gap-2 rounded-lg border border-border bg-card p-3">
+          <p className="text-sm text-muted-foreground">هواوي — تجربة بحساب عادي، وليست مراقبة دائمة. التحديث يدوي؛ نتوقف عند طلب رمز تحقق.</p>
+          {huaweiMsg && <p role="status" className="text-sm">{huaweiMsg}</p>}
+          <Button variant="outline" disabled={huaweiTrial.isPending} onClick={() => huaweiTrial.mutate()}>
+            {huaweiTrial.isPending ? "جارٍ فحص هواوي…" : "فحص وجلب محطات هواوي"}
+          </Button>
+        </section>
+      )}
       {syncMsg && (
         <p role="status" className="text-sm">
           {syncMsg}
@@ -294,7 +315,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                   <span className="flex min-w-0 items-center gap-2">
                     <StationMark
                       name={s.customer_name || s.station_id}
-                      brand={s.brand === "deye" ? "deye" : "solis"}
+                      brand={stationBrand(s.brand)}
                       size="sm"
                     />
                     <span className="min-w-0">
@@ -303,7 +324,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                       </span>
                       <span className="block text-xs text-muted-foreground">
                         <span className="station-brand-label font-bold">
-                          {s.brand === "deye" ? "Deye" : "Solis"}
+                          {brandLabel(s.brand)}
                         </span>{" "}
                         · {s.station_id}
                       </span>
@@ -389,7 +410,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
             <Input
               aria-label="رقم المحطة"
               placeholder={
-                form.brand === "deye" ? "رقم المحطة في Deye Cloud" : "رقم المحطة في Soliscloud"
+                `رقم المحطة في ${brandLabel(form.brand)}`
               }
               value={form.stationId}
               onChange={set("stationId")}
@@ -440,7 +461,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                 <div className="flex min-w-0 items-center gap-2">
                   <StationMark
                     name={sel.customer_name || sel.station_id}
-                    brand={sel.brand === "deye" ? "deye" : "solis"}
+                    brand={stationBrand(sel.brand)}
                     size="lg"
                   />
                   <h2 className="min-w-0 break-words font-bold">
@@ -452,7 +473,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                 </Button>
               </div>
               <StationView
-                brand={sel.brand === "deye" ? "deye" : "solis"}
+                brand={stationBrand(sel.brand)}
                 systemId={sel.id}
                 pw={pw}
                 publicRead={readOnly}

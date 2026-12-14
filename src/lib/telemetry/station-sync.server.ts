@@ -4,6 +4,7 @@ import type { Brand } from "./types";
 type Station = { id: string; name: string; capacityKwp: number | null };
 
 export async function syncAccountStations(brand: Brand): Promise<{ total: number; added: number }> {
+  if (brand === "huawei") return (await import("./huawei.server")).huaweiSync();
   const stations: Station[] =
     brand === "solis"
       ? await (await import("./solis.server")).solisStations()

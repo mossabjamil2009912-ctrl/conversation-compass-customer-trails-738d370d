@@ -1,7 +1,10 @@
-export type Brand = "deye" | "solis";
+export type Brand = "deye" | "solis" | "huawei";
+export const stationBrand = (value: string): Brand => value === "huawei" ? "huawei" : value === "deye" ? "deye" : "solis";
+export const brandLabel = (value: string): string => value === "huawei" ? "Huawei" : value === "deye" ? "Deye" : "Solis";
 export const BRANDS: { id: Brand; label: string }[] = [
   { id: "deye", label: "Deye (Deye Cloud)" },
   { id: "solis", label: "Solis (Soliscloud)" },
+  { id: "huawei", label: "Huawei (FusionSolar — تجريبي)" },
 ];
 /** One live reading in a brand-neutral shape (kW, %, V). */
 export type Reading = {

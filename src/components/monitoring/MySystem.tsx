@@ -1,3 +1,4 @@
+import { stationBrand } from "@/lib/telemetry/types";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { X } from "lucide-react";
@@ -48,7 +49,7 @@ export function MySystem({ onClose }: { onClose: () => void }) {
               <section key={s.id} className="grid gap-2">
                 {(q.data?.systems.length ?? 0) > 1 && <h3 className="font-bold">منظومة {i + 1}</h3>}
                 <StationView
-                  brand={s.brand === "deye" ? "deye" : "solis"}
+                  brand={stationBrand(s.brand)}
                   systemId={s.id}
                   name="منظومتي"
                   tariff={Number(s.tariff_per_kwh)}
