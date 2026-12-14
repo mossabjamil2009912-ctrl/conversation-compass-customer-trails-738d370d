@@ -2364,23 +2364,23 @@ body:has(.noc-tv) {
   top: 0.6rem;
 }
 
-/* Confine interactive map transforms to the center; keep controls outside the transform. */
-.noc-map-viewport { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+/* Map terrain may move beyond its original box; controls stay above it. */
+.noc-map-viewport { position: absolute; inset: 0; overflow: visible; touch-action: none; cursor: grab; user-select: none; }
 .noc-map-viewport.is-dragging { cursor: grabbing; }
 .noc-map-viewport:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }
-.noc-map-layer { position: absolute; inset: 0; transform-origin: center; pointer-events: none; }
-.noc-map-controls { position: absolute; bottom: -2.75rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.35rem; direction: ltr; }
+.noc-map-layer { position: absolute; inset: 0; transform-origin: center; pointer-events: auto; }
+.noc-map-controls { position: absolute; z-index: 3; bottom: -2.75rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.35rem; direction: ltr; }
 .noc-map-controls button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; border: 1px solid var(--actes-red); color: var(--actes-red); background: var(--background); }
 .noc-map-controls button:disabled { opacity: 0.4; }
 .noc-map-controls button:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }
 .noc-map-controls output { min-width: 3.5rem; text-align: center; font-weight: 700; color: var(--actes-ink); }
-.noc-map-help { position: absolute; bottom: -4rem; width: 100%; text-align: center; font-size: 0.8rem; color: var(--actes-ink); }
+.noc-map-help { position: absolute; z-index: 3; bottom: -4rem; width: 100%; text-align: center; font-size: 0.8rem; color: var(--actes-ink); pointer-events: none; }
 
 /* Preview palettes affect terrain only, retaining transparent edges and readable labels. */
 .noc-show-map[data-map-palette="solar"] img { filter: grayscale(1) sepia(1) saturate(2.6) brightness(1.08) drop-shadow(0 2px 5px rgb(209 146 27 / 0.2)); }
 .noc-show-map[data-map-palette="actes"] img { filter: grayscale(1) contrast(1.15) brightness(1.05) drop-shadow(0 2px 5px rgb(193 42 48 / 0.18)); }
 .noc-show-map[data-map-palette="navy"] img { filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(165deg) brightness(0.88) contrast(1.1); }
 .noc-show-map[data-map-palette="sand"] img { filter: grayscale(1) sepia(0.65) saturate(0.85) brightness(1.15); }
-.noc-map-palette { position: absolute; top: 0; right: 0; display: grid; gap: 0.25rem; max-width: 100%; padding: 0.45rem 0.6rem; border: 1px solid color-mix(in oklch, var(--actes-ink) 15%, transparent); border-radius: 0.6rem; background: var(--background); color: var(--actes-ink); font-size: 0.8rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
+.noc-map-palette { position: absolute; z-index: 3; top: 0; right: 0; display: grid; gap: 0.25rem; max-width: 100%; padding: 0.45rem 0.6rem; border: 1px solid color-mix(in oklch, var(--actes-ink) 15%, transparent); border-radius: 0.6rem; background: var(--background); color: var(--actes-ink); font-size: 0.8rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
 .noc-map-palette select { font: inherit; color: inherit; background: var(--background); border: 1px solid color-mix(in oklch, var(--actes-ink) 25%, transparent); border-radius: 0.35rem; padding: 0.25rem; }
 .noc-map-palette select:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }

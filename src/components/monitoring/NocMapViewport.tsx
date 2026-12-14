@@ -1,5 +1,5 @@
-import { useRef, useState, type ReactNode, type PointerEvent } from "react";
-import { Minus, Plus, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "react";
+import { Minus, Plus, RotateCcw, X } from "lucide-react";
 
 type View = { x: number; y: number; scale: number };
 const initial: View = { x: 0, y: 0, scale: 1 };
@@ -10,8 +10,17 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
   const [view, setView] = useState(initial);
   const [palette, setPalette] = useState("original");
   const [dragging, setDragging] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdStart = useRef({ x: 0, y: 0 });
+  const cancelHold = () => {
+    if (hold.current !== null) clearTimeout(hold.current);
+    hold.current = null;
+  };
+  useEffect(() => () => cancelHold(), []);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const move = (event: PointerEvent<HTMLDivElement>) => {
+    if (Math.hypot(event.clientX - holdStart.current.x, event.clientY - holdStart.current.y) > 8) cancelHold();
     const previous = pointers.current.get(event.pointerId);
     if (!previous) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -33,6 +42,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
     });
   };
   const end = (event: PointerEvent<HTMLDivElement>) => {
+    cancelHold();
     pointers.current.delete(event.pointerId);
     setDragging(pointers.current.size > 0);
   };
@@ -50,13 +60,28 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           if (event.pointerType === "mouse" && event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+          cancelHold();
+          if (pointers.current.size === 1) {
+            holdStart.current = { x: event.clientX, y: event.clientY };
+            hold.current = setTimeout(() => {
+              hold.current = null;
+              setToolsOpen(true);
+            }, 600);
+          }
           setDragging(true);
         }}
         onPointerMove={move}
         onPointerUp={end}
         onPointerCancel={end}
         onLostPointerCapture={end}
+        onContextMenu={(event) => event.preventDefault()}
         onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setToolsOpen(true);
+          } else if (event.key === "Escape") {
+            setToolsOpen(false);
+          }
           const width = event.currentTarget.offsetWidth,
             height = event.currentTarget.offsetHeight;
           const deltas: Record<string, number[]> = {
@@ -93,7 +118,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           {children}
         </div>
       </div>
-      <div className="noc-map-controls" role="group" aria-label="أدوات الخريطة">
+      {toolsOpen && <div className="noc-map-controls" role="group" aria-label="أدوات الخريطة">
         <button
           type="button"
           aria-label="تكبير الخريطة"
@@ -116,11 +141,14 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
         <button type="button" aria-label="إعادة ضبط الخريطة" onClick={() => setView(initial)}>
           <RotateCcw size={18} />
         </button>
-      </div>
+        <button type="button" aria-label="إخفاء أدوات الخريطة" onClick={() => setToolsOpen(false)}>
+          <X size={18} />
+        </button>
+      </div>}
       <span className="noc-map-help" id="noc-map-help">
-        اسحب للتحريك · كبّر بإصبعين أو بالأزرار
+        {toolsOpen ? "اسحب للتحريك · كبّر بإصبعين أو بالأزرار" : "اضغط مطولًا لإظهار الأدوات · اسحب لتحريك الخريطة"}
       </span>
-      <label className="noc-map-palette">
+      {toolsOpen && <label className="noc-map-palette">
         <span>نماذج لون الخريطة</span>
         <select value={palette} onChange={(event) => setPalette(event.target.value)}>
           <option value="original">اللون الحالي</option>
@@ -129,7 +157,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           <option value="navy">٣ — أزرق الألواح</option>
           <option value="sand">٤ — رملي دافئ</option>
         </select>
-      </label>
+      </label>}
     </div>
   );
 }

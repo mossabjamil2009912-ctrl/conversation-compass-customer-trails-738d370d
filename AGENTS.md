@@ -48,5 +48,6 @@ use the editor.
 - The NOC map uses a transparent asset with undistorted terrain and remapped coordinates when cropping transparent margins; governorate-only labels keep Sanaa and Amanat Al Asimah distinct, and do not alter saved localities. Hide the top calendar date and card measurement times.
 - Adjust NOC logo, map, meter and card proportions only in the scoped wallboard styles, preserving telemetry logic and rotation.
 
-- NOC map pan/zoom lives in NocMapViewport, transforming the image and governorate labels together inside a clipped viewport; compensate pointer deltas for wallboard CSS zoom to preserve touch accuracy.
+- NOC map pan/zoom lives in NocMapViewport, transforming terrain and labels together without clipping to the original map box; keep controls above the terrain and compensate pointer deltas for wallboard CSS zoom to preserve touch accuracy.
 - Map palette previews use component-local state and image-only filters; keep the original default until the owner chooses, so labels and telemetry remain unchanged.
+- Map tools open after a stationary long press (or Enter/Space for keyboard access), never a short tap or drag; cancel pending holds on movement, pointer end and unmount so gestures remain independent.
