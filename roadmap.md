@@ -32,3 +32,6 @@
 - [x] Display governorates only, separate Sanaa from Amanat Al Asimah, and enlarge the map substantially; desktop/mobile, all groups and rotation verified; 12 tests passed.
 
 - [x] Adjust station-screen proportions: larger logo/cards, original side meters, smaller map raised two centimeters; desktop/mobile browser checks and 12 NOC tests passed.
+
+- [x] Add independent map zoom, pointer drag/pinch and reset; verified desktop/mobile interactions and 12 NOC tests.
+- [x] Reconnect GitHub API and n8n in the current workspace; both verified by read-only requests without triggering workflows.

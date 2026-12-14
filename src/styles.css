@@ -2363,3 +2363,15 @@ body:has(.noc-tv) {
   left: 1rem;
   top: 0.6rem;
 }
+
+/* Confine interactive map transforms to the center; keep controls outside the transform. */
+.noc-map-viewport { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+.noc-map-viewport.is-dragging { cursor: grabbing; }
+.noc-map-viewport:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }
+.noc-map-layer { position: absolute; inset: 0; transform-origin: center; pointer-events: none; }
+.noc-map-controls { position: absolute; bottom: -2.75rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.35rem; direction: ltr; }
+.noc-map-controls button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; border: 1px solid var(--actes-red); color: var(--actes-red); background: var(--background); }
+.noc-map-controls button:disabled { opacity: 0.4; }
+.noc-map-controls button:focus-visible { outline: 2px solid var(--actes-red); outline-offset: 2px; }
+.noc-map-controls output { min-width: 3.5rem; text-align: center; font-weight: 700; color: var(--actes-ink); }
+.noc-map-help { position: absolute; bottom: -4rem; width: 100%; text-align: center; font-size: 0.8rem; color: var(--actes-ink); }

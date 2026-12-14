@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
+import { NocMapViewport } from "./NocMapViewport";
 import mapImg from "@/assets/yemen-transparent.png.asset.json";
 import solarImg from "@/assets/solar_farm_sunset.webp.asset.json";
 
@@ -230,7 +231,7 @@ export function NocShowcase({
               </strong>
               <em>طاقة مستدامة .. لحياة أفضل</em>
             </article>
-            <div className="noc-show-map" aria-label="خريطة المدن">
+            <NocMapViewport>
               <img
                 src={mapImg.url}
                 alt="خريطة اليمن ومحطات أكتس"
@@ -254,7 +255,7 @@ export function NocShowcase({
                   </span>
                 );
               })}
-            </div>
+            </NocMapViewport>
             <article className="noc-glass noc-show-solar">
               <img src={solarImg.url} alt="" width={1200} height={675} loading="lazy" />
               <div>
