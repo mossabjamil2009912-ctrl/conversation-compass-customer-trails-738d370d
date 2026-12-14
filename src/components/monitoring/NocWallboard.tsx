@@ -1,0 +1,338 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  Bell,
+  BellOff,
+  Maximize,
+  Minimize,
+  RefreshCw,
+  Settings,
+  ShieldCheck,
+  MapPin,
+  Zap,
+  Sun,
+  ArrowRight,
+  Volume2,
+  Play,
+  Pause,
+  LogOut,
+} from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getNoc, refreshNoc, saveNocMetadata } from "@/lib/noc.functions";
+import { nocSummary, type NocStation } from "@/lib/noc";
+import logo from "@/assets/actes-station-default.png.asset.json";
+import { NocStationFlow } from "./NocStationFlow";
+import { NocShowcase } from "./NocShowcase";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+
+type Snapshot = { stations: NocStation[]; fetchedAt: string };
+const number = (v: number | null, scale = 1) =>
+  v == null ? "—" : new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(v / scale);
+const time = (ts: string | null) =>
+  ts && Number.isFinite(Date.parse(ts))
+    ? new Intl.DateTimeFormat("ar", {
+        timeZone: "Asia/Aden",
+        hour: "2-digit",
+        minute: "2-digit",
+        day: "numeric",
+        month: "short",
+      }).format(new Date(ts))
+    : "لا توجد قراءة";
+export function NocWallboard({
+  pw,
+  initial,
+  onLogout,
+}: {
+  pw: string;
+  initial: Snapshot;
+  onLogout: () => void;
+}) {
+  const get = useServerFn(getNoc),
+    save = useServerFn(saveNocMetadata),
+    qc = useQueryClient();
+  const [paused, setPaused] = useState(false),
+    [settings, setSettings] = useState(false),
+    [viewport, setViewport] = useState({ fit: 1, width: 1180, height: 820 }),
+    [sound, setSound] = useState(false),
+    [full, setFull] = useState(false);
+  const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
+    [message, setMessage] = useState("");
+  const [chosen, setChosen] = useState(""),
+    [city, setCity] = useState(""),
+    [vital, setVital] = useState(false);
+  const [focused, setFocused] = useState<string | null>(null),
+    [motion] = useState(true);
+  const audio = useRef<AudioContext | null>(null),
+    sounded = useRef(new Set<string>());
+  const q = useQuery({
+    queryKey: ["noc"],
+    queryFn: () => get({ data: { pw } }),
+    initialData: initial,
+    meta: { private: true },
+    retry: false,
+    staleTime: 30_000,
+    refetchInterval: paused ? false : 60_000,
+    refetchIntervalInBackground: true,
+  });
+  const refresh = useServerFn(refreshNoc);
+  // Live pull only while this screen is open; stops when hidden or closed.
+  const live = useQuery({
+    queryKey: ["noc-live"],
+    queryFn: async () => {
+      const snap = await refresh({ data: { pw } });
+      qc.setQueryData(["noc"], snap);
+      return snap.fetchedAt;
+    },
+    meta: { private: true },
+    retry: false,
+    staleTime: 0,
+    gcTime: 0,
+    refetchInterval: paused ? false : 5 * 60_000,
+    refetchIntervalInBackground: false,
+  });
+  const summary = nocSummary(q.data.stations, now);
+  const selected = summary.rows.find((s) => s.id === focused);
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 10_000);
+    setNow(Date.now());
+    return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    const sync = () => setFull(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  useEffect(
+    () => () => {
+      void audio.current?.close();
+    },
+    [],
+  );
+  const alarmIds = summary.critical
+    .flatMap((s) =>
+      s.alerts.filter((a) => a.kind === "fault" || a.kind === "offline").map((a) => a.id),
+    )
+    .sort()
+    .join("|");
+  useEffect(() => {
+    if (!sound || !audio.current || !alarmIds) return;
+    const ids = alarmIds.split("|"),
+      fresh = ids.filter((id) => !sounded.current.has(id));
+    if (!fresh.length) return;
+    ids.forEach((id) => sounded.current.add(id));
+    const context = audio.current;
+    if (context.state !== "running") return;
+    for (let i = 0; i < 2; i++) {
+      const oscillator = context.createOscillator(),
+        gain = context.createGain();
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.frequency.value = 660;
+      const start = context.currentTime + i * 0.35;
+      gain.gain.setValueAtTime(0.08, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
+      oscillator.start(start);
+      oscillator.stop(start + 0.22);
+    }
+  }, [alarmIds, sound]);
+  const mutation = useMutation({
+    mutationFn: () => save({ data: { pw, systemId: chosen, city, vital } }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["noc"] });
+      setMessage("تم حفظ تصنيف المحطة");
+    },
+    onError: () => setMessage("تعذر الحفظ؛ حاول مجدداً"),
+  });
+  const cities = [...new Set(summary.rows.map((s) => s.city || "غير مصنفة"))].sort((a, b) =>
+    a.localeCompare(b, "ar"),
+  );
+  const toggleFull = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+      setMessage("");
+    } catch {
+      setMessage("تعذر ملء الشاشة؛ يمكنك استخدام F11 على الكمبيوتر.");
+    }
+  };
+  const toggleSound = async () => {
+    if (sound) {
+      setSound(false);
+      return;
+    }
+    try {
+      audio.current ??= new AudioContext();
+      await audio.current.resume();
+      setSound(true);
+    } catch {
+      setMessage("الصوت غير متاح في هذا المتصفح");
+    }
+  };
+  // Fit both axes, retaining a landscape canvas even on short or portrait screens.
+  useEffect(() => {
+    const update = () => {
+      const width = document.documentElement.clientWidth;
+      const height = window.visualViewport?.height ?? window.innerHeight;
+      const fit = Math.min(1, width / 1180, height / 820);
+      setViewport({
+        fit,
+        width: width / fit,
+        height: width < 1180 ? Math.min(820, height / fit) : height / fit,
+      });
+    };
+    update();
+    window.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
+    };
+  }, []);
+  return (
+    <main
+      style={{ zoom: viewport.fit, width: viewport.width, height: viewport.height }}
+      className="noc-screen noc-visual noc-tv"
+      dir="rtl"
+      data-testid="noc-wallboard"
+      data-motion={motion}
+    >
+      <header className="noc-tv-header">
+        <div className="noc-tv-brand">
+          <img src={logo.url} width={150} height={88} alt="أكتس ACTES" fetchPriority="high" />
+          <div>
+            <h1 className="sr-only">شاشة المحطات</h1>
+          </div>
+        </div>
+        <div className="noc-tv-slogan">
+          <b>نحو مستقبل بالطاقة النظيفة</b>
+          <span dir="ltr">Powering The Future</span>
+        </div>
+        <div className="noc-tv-tools">
+          <button
+            aria-label="تحديث الآن"
+            disabled={live.isFetching}
+            onClick={() => void live.refetch()}
+          >
+            <RefreshCw size={15} className={live.isFetching ? "animate-spin" : ""} />
+          </button>
+          <button
+            aria-label={paused ? "استئناف التحديث" : "إيقاف التحديث مؤقتاً"}
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
+          <button
+            aria-label={sound ? "كتم صوت التنبيهات" : "تفعيل صوت التنبيهات"}
+            aria-pressed={sound}
+            onClick={() => void toggleSound()}
+          >
+            {sound ? <Volume2 size={15} /> : <BellOff size={15} />}
+          </button>
+          <button
+            aria-label="تصنيف المحطات"
+            aria-pressed={settings}
+            onClick={() => setSettings(!settings)}
+          >
+            <Settings size={15} />
+          </button>
+          <button
+            aria-label={full ? "الخروج من ملء الشاشة" : "ملء الشاشة"}
+            onClick={() => void toggleFull()}
+          >
+            {full ? <Minimize size={15} /> : <Maximize size={15} />}
+          </button>
+          <Link to="/" aria-label="الرئيسية">
+            <ArrowRight size={15} />
+          </Link>
+          <button
+            aria-label="خروج"
+            onClick={() => {
+              qc.removeQueries({ queryKey: ["noc"] });
+              onLogout();
+            }}
+          >
+            <LogOut size={15} />
+          </button>
+        </div>
+      </header>
+      {(message || live.isError) && (
+        <p className="noc-notice" role="status">
+          {message || "تعذر جلب القراءات الحية؛ المعروض من آخر قراءات محفوظة."}
+        </p>
+      )}
+      {settings && (
+        <section className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+          <h2>
+            <Settings size={20} /> تصنيف المدن والمنشآت الحيوية
+          </h2>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              mutation.mutate();
+            }}
+          >
+            <label>
+              المحطة
+              <select
+                aria-label="المحطة"
+                value={chosen}
+                onChange={(e) => {
+                  const s = summary.rows.find((s) => s.id === e.target.value);
+                  setChosen(e.target.value);
+                  setCity(s?.city ?? "");
+                  setVital(s?.vital ?? false);
+                  setMessage("");
+                }}
+              >
+                <option value="">اختر محطة</option>
+                {summary.rows.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              المدينة
+              <input
+                aria-label="المدينة"
+                maxLength={80}
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="اكتب مدينة المحطة"
+              />
+            </label>
+            <label className="noc-check">
+              <input type="checkbox" checked={vital} onChange={(e) => setVital(e.target.checked)} />
+              منشأة حيوية
+            </label>
+            <button type="submit" disabled={!chosen || mutation.isPending}>
+              {mutation.isPending ? "جارٍ الحفظ..." : "حفظ التصنيف"}
+            </button>
+          </form>
+          <p>لا يُحدد الموقع أو نوع المنشأة من اسمها تلقائياً.</p>
+        </section>
+      )}
+      <NocShowcase summary={summary} paused={paused} live={live.isSuccess} onFocus={setFocused} />
+      <Dialog
+        open={!!selected}
+        onOpenChange={(open) => {
+          if (!open) setFocused(null);
+        }}
+      >
+        <DialogContent className="noc-screen noc-focus" dir="rtl" data-motion={motion}>
+          <DialogTitle>{selected?.name ?? "مخطط المحطة"}</DialogTitle>
+          <DialogDescription>
+            تدفق الطاقة من آخر قياس · {time(selected?.reading?.ts ?? null)}
+          </DialogDescription>
+          {selected && (
+            <div className={`station-${selected.brand}`}>
+              <NocStationFlow station={selected} />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </main>
+  );
+}

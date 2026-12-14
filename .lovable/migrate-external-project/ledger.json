@@ -1,0 +1,93 @@
+[
+  {
+    "capability": "code",
+    "source": "src",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Import original routes and UI"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle/migrations",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Apply schema to Lovable Cloud"
+  },
+  {
+    "capability": "records",
+    "source": "data/backup",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Sanitize bundled catalog exports; request remaining records"
+  },
+  {
+    "capability": "auth identities",
+    "source": "custom team login",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Original team identities require verified email exports; no passwords carried over"
+  },
+  {
+    "capability": "authorization",
+    "source": "server password and signed cookies",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Keep fail-closed original guards; owner configuration required"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "927 asset pointers and public media",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Transfer original files into this project"
+  },
+  {
+    "capability": "external providers",
+    "source": "n8n, Firebase, QuickConnect, Deye, Solis",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Configure retained provider credentials"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "src/routes/api/public",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Import and verify unauthenticated denial"
+  },
+  {
+    "capability": "callbacks and webhooks",
+    "source": "bot and telemetry ingress",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Original caller configuration required"
+  },
+  {
+    "capability": "schedules",
+    "source": "public/jobs",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Confirm existing schedules and cutover before enabling"
+  },
+  {
+    "capability": "secrets",
+    "source": "environment names",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Owner must supply retained service configuration securely"
+  },
+  {
+    "capability": "cutover",
+    "source": "original application hosts",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Publish and update external callers when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "browser and tests",
+    "outcome": "verify",
+    "status": "in_progress",
+    "next_action": "Exercise original entry screens and tests"
+  }
+]

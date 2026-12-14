@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ACTES import
+- Preserve original ACTES routes and Arabic design; the application is imported, not redesigned.
+- Keep target TanStack versions and generated Cloud modules; server data handlers use the managed admin client only after original caller guards.
+- Migration readiness is tracked in `.lovable/migrate-external-project/ledger.json`; missing external credentials or data exports must remain explicit.
