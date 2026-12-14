@@ -2265,7 +2265,7 @@ body:has(.noc-screen) .app-watermark {
   background: none;
   box-shadow: none;
   padding: 0;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
 body:has(.noc-tv) {
   background: oklch(0.84 0.005 260);

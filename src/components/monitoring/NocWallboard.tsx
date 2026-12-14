@@ -21,7 +21,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getNoc, refreshNoc, saveNocMetadata } from "@/lib/noc.functions";
 import { nocSummary, type NocStation } from "@/lib/noc";
-import logo from "@/assets/actes-station-default.png.asset.json";
+import logo from "@/assets/actes-wallboard-transparent.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
 import { NocEditable } from "./NocEditable";

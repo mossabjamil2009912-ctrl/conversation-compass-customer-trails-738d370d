@@ -47,6 +47,7 @@ use the editor.
 - Station report presentation isolates RTL labels from LTR values and allows multi-page exports with page numbering and ACTES watermarks; never squeeze growing device lists onto one page.
 - The NOC map uses a transparent asset with undistorted terrain and remapped coordinates when cropping transparent margins; governorate-only labels keep Sanaa and Amanat Al Asimah distinct, and do not alter saved localities. Hide the top calendar date and card measurement times.
 - Adjust NOC logo, map, meter and card proportions only in the scoped wallboard styles, preserving telemetry logic and rotation.
+- The wallboard header uses its own transparent ACTES asset with normal blending so other logo usages remain unchanged.
 
 - NOC map pan/zoom lives in NocMapViewport, transforming terrain and labels together without clipping to the original map box; keep controls above the terrain and compensate pointer deltas for wallboard CSS zoom to preserve touch accuracy.
 - Map palette previews use component-local state and image-only filters; keep the original default until the owner chooses, so labels and telemetry remain unchanged.
