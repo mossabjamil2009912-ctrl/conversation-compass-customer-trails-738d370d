@@ -1,0 +1,2 @@
+ALTER TABLE public.station_noc_metadata ADD COLUMN hidden boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.station_noc_metadata.hidden IS 'Hide only the station card in NOC rotation; retain telemetry, totals and settings access.';

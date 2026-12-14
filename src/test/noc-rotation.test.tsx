@@ -36,6 +36,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("station rotation", () => {
+  it("excludes hidden cards from every group and restores them without losing totals", () => {
+    const sample = stations.map((s, i) => ({ ...s, hidden: i === 0 }));
+    const hiddenSummary = nocSummary(sample, now);
+    const view = render(<NocShowcase summary={hiddenSummary} paused={false} live onFocus={() => {}} />);
+    expect(hiddenSummary.pv).toBe(summary.pv);
+    expect(hiddenSummary.rows).toHaveLength(10);
+    for (let i = 0; i < 4; i++) {
+      expect(screen.queryByRole("heading", { name: "محطة 1" })).toBeNull();
+      advance(10000);
+    }
+    view.rerender(<NocShowcase summary={summary} paused={false} live onFocus={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "الصفحة 1" }));
+    expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
+  });
   it("shows four and switches only at ten seconds, includes the last group, then loops", () => {
     show();
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);

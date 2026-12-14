@@ -53,3 +53,4 @@ use the editor.
 - Keep the wallboard showcase overflow visible and the map above surrounding content, with unrestricted pan offsets; only the outer screen boundary clips, so moving terrain stays visible across the header and cards.
 - Map tools open after a stationary long press (or Enter/Space for keyboard access), never a short tap or drag; cancel pending holds on movement, pointer end and unmount so gestures remain independent.
 - Map point colors use independent component-local state and a scoped CSS variable for dots/pulses only; keep terrain palettes and governorate labels unchanged.
+- NOC card visibility is stored in station_noc_metadata.hidden and filters only nocWorkingPages; retain all stations in settings and totals, and verify staff credentials in visibility writes to prevent public visitors altering the wallboard.

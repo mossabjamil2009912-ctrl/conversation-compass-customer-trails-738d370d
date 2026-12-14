@@ -54,7 +54,6 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
         className={`noc-map-viewport${dragging ? " is-dragging" : ""}`}
         role="region"
         aria-label="تحريك خريطة اليمن"
-        aria-describedby="noc-map-help"
         tabIndex={0}
         onPointerDown={(event) => {
           if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -143,9 +142,6 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           <X size={18} />
         </button>
       </div>}
-      <span className="noc-map-help" id="noc-map-help">
-        {toolsOpen ? "اسحب للتحريك · كبّر بإصبعين أو بالأزرار" : "اضغط مطولًا لإظهار الأدوات · اسحب لتحريك الخريطة"}
-      </span>
       {toolsOpen && <div className="noc-map-palette">
         <label>
         <span>نماذج لون الخريطة</span>

@@ -1073,17 +1073,20 @@ export type Database = {
       station_noc_metadata: {
         Row: {
           city: string
+          hidden: boolean
           system_id: string
           vital: boolean
         }
         ComputedFields: never
         Insert: {
           city?: string
+          hidden?: boolean
           system_id: string
           vital?: boolean
         }
         Update: {
           city?: string
+          hidden?: boolean
           system_id?: string
           vital?: boolean
         }

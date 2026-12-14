@@ -25,6 +25,7 @@ import logo from "@/assets/actes-station-default.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
 import { StationNameEditor } from "./StationNameEditor";
+import { NocVisibilitySettings } from "./NocVisibilitySettings";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Snapshot = { stations: NocStation[]; fetchedAt: string };
@@ -315,6 +316,7 @@ export function NocWallboard({
             </button>
           </form>
           <p>لا يُحدد الموقع أو نوع المنشأة من اسمها تلقائياً.</p>
+          <NocVisibilitySettings stations={q.data.stations} pw={pw} />
         </section>
       )}
       <NocShowcase summary={summary} paused={paused} live={live.isSuccess} onFocus={setFocused} />

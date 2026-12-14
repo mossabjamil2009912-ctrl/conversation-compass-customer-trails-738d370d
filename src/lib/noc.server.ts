@@ -50,6 +50,7 @@ export async function loadNoc() {
             seen: s.last_seen_at,
             city: m?.city || "",
             vital: m?.vital ?? false,
+            hidden: m?.hidden ?? false,
             reading,
             alerts: (alerts.data ?? [])
               .filter((a) => a.system_id === s.id)

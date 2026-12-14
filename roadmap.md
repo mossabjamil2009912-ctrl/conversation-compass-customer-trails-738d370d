@@ -39,3 +39,6 @@
 
 - [x] Add independent map zoom, pointer drag/pinch and reset; verified desktop/mobile interactions and 12 NOC tests.
 - [x] Reconnect GitHub API and n8n in the current workspace; both verified by read-only requests without triggering workflows.
+
+- [x] Add persistent station-card visibility controls in NOC settings; desktop/mobile hide, reload and restore verified, preserving monitoring and totals.
+- [x] Remove map gesture-help text; desktop/mobile map tools and zoom verified.

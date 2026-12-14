@@ -21,6 +21,7 @@ export type NocStation = {
   seen: string | null;
   city: string;
   vital: boolean;
+  hidden?: boolean;
   reading: NocReading | null;
   alerts: { id: string; kind: string; detail: string | null; opened_at: string }[];
 };
@@ -77,11 +78,11 @@ export function nocSummary(stations: NocStation[], now: number) {
 }
 
 /** Include every station classified as working; freshness only governs live measurements. */
-export function nocWorkingPages<T extends { fresh: boolean; state: string }>(
+export function nocWorkingPages<T extends { fresh: boolean; state: string; hidden?: boolean }>(
   rows: T[],
   size = 4,
 ) {
-  const working = rows.filter((s) => s.state === "ok");
+  const working = rows.filter((s) => s.state === "ok" && !s.hidden);
   const pages: T[][] = [];
   for (let i = 0; i < working.length; i += size) pages.push(working.slice(i, i + size));
   return pages;
