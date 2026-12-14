@@ -15,3 +15,5 @@
 
 - [x] Allow protected station renaming; verified name persistence/restoration.
 - [ ] Restore working-station rotation in groups of four every ten seconds and verify looping and pause.
+
+- [ ] Reconnect GitHub API and n8n in the newly moved workspace; earlier connections do not apply.
