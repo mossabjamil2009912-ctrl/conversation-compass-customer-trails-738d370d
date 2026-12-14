@@ -166,6 +166,29 @@ export const adminSaveSystem = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const adminRenameSystem = createServerFn({ method: "POST" })
+  .inputValidator((d) =>
+    z
+      .object({
+        pw: Pw,
+        id: z.string().uuid(),
+        name: z.string().trim().min(1, "اكتب اسم المحطة").max(120),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    await admin(data.pw);
+    const { supabaseAdmin: db } = await import("@/lib/db.server");
+    const { data: saved, error } = await db
+      .from("monitored_systems")
+      .update({ customer_name: data.name })
+      .eq("id", data.id)
+      .select("id")
+      .maybeSingle();
+    if (error || !saved) throw new Error("تعذر تغيير اسم المحطة");
+    return { ok: true };
+  });
+
 export const adminRemoveSystem = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ pw: Pw, id: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {

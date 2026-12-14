@@ -67,11 +67,14 @@ function useAmbient() {
   const [on, setOn] = useState(false);
   const ctx = useRef<AudioContext | null>(null);
   const stop = useRef<(() => void) | null>(null);
-  useEffect(() => () => {
-    const current = ctx.current;
-    ctx.current = null;
-    if (current && current.state !== "closed") void current.close().catch(() => {});
-  }, []);
+  useEffect(
+    () => () => {
+      const current = ctx.current;
+      ctx.current = null;
+      if (current && current.state !== "closed") void current.close().catch(() => {});
+    },
+    [],
+  );
   const toggle = async () => {
     if (on) {
       stop.current?.();
@@ -161,15 +164,7 @@ export function NocShowcase({
   live: boolean;
   onFocus: (id: string) => void;
 }) {
-  const pages = nocWorkingPages(summary.rows);
-  const working = pages.flat();
-  const [page, setPage] = useState(0);
-  const current = pages.length ? page % pages.length : 0;
-  useEffect(() => {
-    if (paused || pages.length < 2) return;
-    const id = setInterval(() => setPage((p) => p + 1), 10_000);
-    return () => clearInterval(id);
-  }, [paused, pages.length]);
+  const working = nocWorkingPages(summary.rows).flat();
   const total = useCountUp((summary.load ?? summary.pv ?? 0) / 1000);
   const ambient = useAmbient();
   const [clock, setClock] = useState(() => new Date());
@@ -177,8 +172,8 @@ export function NocShowcase({
     const id = setInterval(() => setClock(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  const cards: Row[] = pages[current] ?? [];
-  // Only the stations shown right now light up their city; dots move as pages rotate.
+  const cards: Row[] = working;
+  // All working stations light up their cities.
   const activeCities = cards.map((s) => mapCity(s.city ?? "")).filter((c) => c != null);
   const critical = summary.critical;
   return (
@@ -247,7 +242,7 @@ export function NocShowcase({
               </div>
             </article>
           </div>
-          <div className="noc-show-cards" key={current}>
+          <div className="noc-show-cards" aria-label="جميع المحطات العاملة">
             {cards.map((s) => (
               <article key={s.id} className={`noc-glass noc-show-card station-${s.brand}`}>
                 <header>
@@ -273,33 +268,29 @@ export function NocShowcase({
                 </button>
                 <footer>
                   <span className="noc-show-online">
-                    <i /> تعمل
+                    <i /> {s.fresh ? "تعمل" : "تعمل حسب آخر قراءة"}
                   </span>
                   <span>{s.city || "مدينة غير مصنفة"}</span>
+                  <time dateTime={s.reading?.ts ?? undefined}>
+                    {s.reading
+                      ? new Intl.DateTimeFormat("ar", {
+                          timeZone: "Asia/Aden",
+                          dateStyle: "short",
+                          timeStyle: "short",
+                        }).format(new Date(s.reading.ts))
+                      : "لا توجد قراءة"}
+                  </time>
                 </footer>
               </article>
             ))}
             {!cards.length && (
               <p className="noc-show-empty">
                 {live
-                  ? "لا توجد محطات تعمل بقراءة حديثة الآن."
+                  ? "لا توجد محطات مصنفة تعمل حسب آخر القراءات."
                   : "جارٍ جلب القراءات الحية من المحطات..."}
               </p>
             )}
           </div>
-          {pages.length > 1 && (
-            <div className="noc-show-dots" aria-label="صفحات المحطات">
-              {pages.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={`الصفحة ${i + 1}`}
-                  aria-current={i === current}
-                  onClick={() => setPage(i)}
-                />
-              ))}
-            </div>
-          )}
           <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
             <b>
               <TriangleAlert size={22} /> تنبيهات هامة

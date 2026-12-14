@@ -12,3 +12,5 @@
 - [ ] Review original open NOC access, classification writes and refresh before changing access boundaries.
 
 - [x] Merge the uploaded December 14 monitoring CSV export, preserve newer readings and existing station identities, and verify station/city display and monitoring tests.
+
+- [x] Allow protected station renaming and display all working stations; verified name persistence/restoration and all 21 working stations, including scrolling to the final station.

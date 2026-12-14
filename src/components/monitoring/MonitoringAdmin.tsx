@@ -15,6 +15,7 @@ import {
 } from "@/lib/monitoring.functions";
 import { BRANDS, type Brand } from "@/lib/telemetry/types";
 import { useBackLayer } from "@/lib/use-back-layer";
+import { StationNameEditor } from "./StationNameEditor";
 import { StationCustomerLink } from "./StationCustomerLink";
 import { StationView } from "./station/StationView";
 import { StationDisplay } from "./station/StationDisplay";
@@ -462,6 +463,9 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                   sel.expected_daily_kwh == null ? null : Number(sel.expected_daily_kwh)
                 }
               />
+              {!readOnly && (
+                <StationNameEditor key={`name:${sel.id}`} pw={pw} id={sel.id} name={sel.customer_name || sel.station_id} />
+              )}
               {!readOnly && (
                 <StationCustomerLink
                   key={sel.id}

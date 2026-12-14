@@ -2329,3 +2329,12 @@ body:has(.noc-tv) {
   min-height: 0;
   margin: 0;
 }
+
+/* Keep every working station readable without clipping the wallboard. */
+.noc-tv .noc-show-cards {
+  overflow-y: auto;
+  align-content: start;
+  grid-auto-rows: minmax(260px, auto);
+}
+.noc-show-card footer { flex-wrap: wrap; }
+.noc-show-card footer time { font-size: 0.75rem; }

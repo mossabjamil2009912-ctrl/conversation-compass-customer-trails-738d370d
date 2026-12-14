@@ -36,3 +36,6 @@ use the editor.
 - Imported PDF fonts resolve through their asset pointers, including dynamically selected Cairo fonts, so exports do not depend on removed public font binaries.
 
 - Monitoring export merges match stations by provider identity and readings by station/timestamp, not external sequence IDs, to avoid overwriting independently generated local records.
+
+- Station renames update only the station display name behind the existing staff password guard, preserving provider identity and telemetry links.
+- The NOC lists every station classified as working; the freshness window controls live measurements, not inclusion, and reading times remain visible.

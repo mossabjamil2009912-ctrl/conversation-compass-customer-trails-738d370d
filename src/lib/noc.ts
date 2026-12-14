@@ -76,9 +76,12 @@ export function nocSummary(stations: NocStation[], now: number) {
   };
 }
 
-/** Stations the showcase rotates through: fresh readings classified as working. */
-export function nocWorkingPages<T extends { fresh: boolean; state: string }>(rows: T[], size = 5) {
-  const working = rows.filter((s) => s.fresh && s.state === "ok");
+/** Include every station classified as working; freshness only governs live measurements. */
+export function nocWorkingPages<T extends { fresh: boolean; state: string }>(
+  rows: T[],
+  size = Math.max(1, rows.length),
+) {
+  const working = rows.filter((s) => s.state === "ok");
   const pages: T[][] = [];
   for (let i = 0; i < working.length; i += size) pages.push(working.slice(i, i + size));
   return pages;
