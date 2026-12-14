@@ -298,15 +298,6 @@ export function NocShowcase({
                     <i /> {s.fresh ? "تعمل" : "تعمل حسب آخر قراءة"}
                   </span>
                   <span>{s.city || "مدينة غير مصنفة"}</span>
-                  <time dateTime={s.reading?.ts ?? undefined}>
-                    {s.reading
-                      ? new Intl.DateTimeFormat("ar", {
-                          timeZone: "Asia/Aden",
-                          dateStyle: "short",
-                          timeStyle: "short",
-                        }).format(new Date(s.reading.ts))
-                      : "لا توجد قراءة"}
-                  </time>
                 </footer>
               </article>
             ))}

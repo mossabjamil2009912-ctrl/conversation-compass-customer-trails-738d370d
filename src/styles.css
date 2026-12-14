@@ -2348,9 +2348,6 @@ body:has(.noc-tv) {
 .noc-show-card footer {
   flex-wrap: wrap;
 }
-.noc-show-card footer time {
-  font-size: 0.75rem;
-}
 
 /* Keep the nearby capital and Sanaa labels apart without moving their dots. */
 .noc-map-city b {
