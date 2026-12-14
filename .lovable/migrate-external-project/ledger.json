@@ -3,22 +3,22 @@
     "capability": "code",
     "source": "src",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Import original routes and UI"
+    "status": "verified",
+    "next_action": "Original source retained and checked against source tests; schema applied in Lovable Cloud."
   },
   {
     "capability": "schema",
     "source": "drizzle/migrations",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Apply schema to Lovable Cloud"
+    "status": "verified",
+    "next_action": "Original source retained and checked against source tests; schema applied in Lovable Cloud."
   },
   {
     "capability": "records",
     "source": "data/backup",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Sanitize bundled catalog exports; request remaining records"
+    "next_action": "Bundled 181 catalog_items and 64 catalogs exports preserved and sanitized but not loaded; obtain complete historical exports and storage inventory before reconciling."
   },
   {
     "capability": "auth identities",
@@ -31,15 +31,15 @@
     "capability": "authorization",
     "source": "server password and signed cookies",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Keep fail-closed original guards; owner configuration required"
+    "status": "partially_verified",
+    "next_action": "Administrator password configured securely; invalid password denial and catalog CRUD verified. Original custom team login retained pending verified identity migration. Original NOC intentionally remains open as in source; needs owner review before loading private station records."
   },
   {
     "capability": "uploaded file bytes",
     "source": "927 asset pointers and public media",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Transfer original files into this project"
+    "status": "verified",
+    "next_action": "Original source imported; all 1070 asset files transferred. Original storage-only attachments and desktop executable still require an export."
   },
   {
     "capability": "external providers",
@@ -52,8 +52,8 @@
     "capability": "public endpoints",
     "source": "src/routes/api/public",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Import and verify unauthenticated denial"
+    "status": "partially_verified",
+    "next_action": "Unsigned bot-message returns 401; retained routes imported, remaining live caller checks await service configuration."
   },
   {
     "capability": "callbacks and webhooks",
@@ -73,8 +73,8 @@
     "capability": "secrets",
     "source": "environment names",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Owner must supply retained service configuration securely"
+    "status": "partially_verified",
+    "next_action": "DASHBOARD_PASSWORD and app-only QUOTE_SESSION_SECRET configured; retained third-party credentials missing."
   },
   {
     "capability": "cutover",
@@ -87,7 +87,7 @@
     "capability": "verification",
     "source": "browser and tests",
     "outcome": "verify",
-    "status": "in_progress",
-    "next_action": "Exercise original entry screens and tests"
+    "status": "partially_verified",
+    "next_action": "698 tests in 117 source test files passed; desktop/mobile entry and 442-item original catalog library verified; administrator login and catalog CRUD verified, temporary rows removed; external providers and historical identity/data paths remain pending."
   }
 ]

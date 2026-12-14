@@ -22,7 +22,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import watermarkLogo from "@/assets/actes-logo-clean.png";
+import watermarkLogoAsset from "@/assets/actes-logo-clean.png.asset.json";
+const watermarkLogo = watermarkLogoAsset.url;
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -133,9 +134,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/__l5e/assets-v1/21468692-da0f-4e4e-bfbf-e79aa5fa165d/favicon.png", type: "image/png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/__l5e/assets-v1/bd3a392d-af3b-495e-a0ca-8593cee722f6/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,

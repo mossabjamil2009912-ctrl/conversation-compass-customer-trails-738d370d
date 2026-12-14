@@ -26,7 +26,8 @@ import {
   supportStart,
   supportState,
 } from "@/lib/customer-support.functions";
-import logo from "@/assets/actes-logo.png";
+import logoAsset from "@/assets/actes-logo.png.asset.json";
+const logo = logoAsset.url;
 import { MySystem, useMySystems } from "@/components/monitoring/MySystem";
 
 /** First customer screen: pick a system, or reach the assistant / technical support. */

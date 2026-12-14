@@ -103,7 +103,8 @@ import {
 } from "@/lib/extra-bundles";
 import { SYS_PICK, isSoon, soonNotice } from "@/lib/quote-systems";
 import { MedicalFlow } from "@/components/MedicalFlow";
-import logoClean from "@/assets/actes-logo-clean.png";
+import logoCleanAsset from "@/assets/actes-logo-clean.png.asset.json";
+const logoClean = logoCleanAsset.url;
 import { Button } from "@/components/ui/button";
 import { normalizeYemeniPhone } from "@/lib/study-sms";
 import { createQuoteAutosaver } from "@/lib/quote-autosave";
@@ -671,7 +672,7 @@ function quoteBody(
   .qt .ft td{padding:6px 4px 0;vertical-align:middle}
   .qt .ft img{height:46px;display:block}`;
   const info = (l: string, v: string) => `<td class="l">${l}</td><td class="val">${v}</td>`;
-  const html = `<div class="qt"><img class="hdr" src="${o}/quote-header.jpg">
+  const html = `<div class="qt"><img class="hdr" src="${o}/__l5e/assets-v1/f4effca3-501c-45a6-9e61-a8052e67d2a7/quote-header.jpg">
   <table class="info"><tbody>
   <tr>${info("الأخوة:", esc(cust.name || "..........."))}<td class="gap"></td>${info("رقم العرض:", ltr(no))}</tr>
   <tr>${info("الموقع:", esc(cust.city || "—"))}<td class="gap"></td>${info("التاريخ:", ltr(date))}</tr>
@@ -680,7 +681,7 @@ function quoteBody(
   <table class="items"><colgroup><col style="width:22px"><col><col style="width:40px"><col style="width:38px"><col style="width:70px"><col style="width:76px"></colgroup>
   <thead><tr><th>م</th><th>الصنف والمواصفات</th><th>الوحدة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead>
   <tbody>${rows}<tr class="tot"><td colspan="5" class="lbl">الإجمالي الكلي</td><td class="m">${ltr(money(total))}</td></tr></tbody></table>
-  <table class="ft"><tr><td style="width:56px"><img src="${o}/quote-qr.jpg"></td><td style="text-align:center"><span class="ltr">www.actesgroup.com · info@actesgroup.com</span></td><td style="text-align:left;white-space:nowrap">طبع بواسطة: <span class="ltr">ACTES</span> · <span class="ltr">${stamp}</span></td></tr></table></div>`;
+  <table class="ft"><tr><td style="width:56px"><img src="${o}/__l5e/assets-v1/34e134ff-9b7d-4da9-b5cd-7cc1c65e1603/quote-qr.jpg"></td><td style="text-align:center"><span class="ltr">www.actesgroup.com · info@actesgroup.com</span></td><td style="text-align:left;white-space:nowrap">طبع بواسطة: <span class="ltr">ACTES</span> · <span class="ltr">${stamp}</span></td></tr></table></div>`;
   return { css, html };
 }
 
@@ -710,10 +711,10 @@ function quoteAssets() {
       const o = location.origin;
       const [ar, la, hdr, qr] = (await Promise.all(
         [
-          `${o}/fonts/cairo-ar.woff2`,
-          `${o}/fonts/cairo-la.woff2`,
-          `${o}/quote-header.jpg`,
-          `${o}/quote-qr.jpg`,
+          `${o}/__l5e/assets-v1/c2a15df4-b444-4c4c-bee9-7ec27b16aa63/cairo-ar.woff2`,
+          `${o}/__l5e/assets-v1/4e27e124-411e-4f5e-8eeb-5464c2a89021/cairo-la.woff2`,
+          `${o}/__l5e/assets-v1/f4effca3-501c-45a6-9e61-a8052e67d2a7/quote-header.jpg`,
+          `${o}/__l5e/assets-v1/34e134ff-9b7d-4da9-b5cd-7cc1c65e1603/quote-qr.jpg`,
         ].map(toDataUrl),
       )) as [string, string, string, string];
       const ff = (src: string, range: string) =>
@@ -722,7 +723,7 @@ function quoteAssets() {
         fontCss:
           ff(ar, "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC") +
           ff(la, "U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212"),
-        imgs: { [`${o}/quote-header.jpg`]: hdr, [`${o}/quote-qr.jpg`]: qr } as Record<
+        imgs: { [`${o}/__l5e/assets-v1/f4effca3-501c-45a6-9e61-a8052e67d2a7/quote-header.jpg`]: hdr, [`${o}/__l5e/assets-v1/34e134ff-9b7d-4da9-b5cd-7cc1c65e1603/quote-qr.jpg`]: qr } as Record<
           string,
           string
         >,

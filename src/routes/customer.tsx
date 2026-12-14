@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { CustomerExperience } from "@/components/CustomerExperience";
 import { useBackLayerCount } from "@/lib/use-back-layer";
 import { customerPathFromApp, requestPathsHub } from "@/lib/customer-path";
-import logo from "@/assets/actes-logo.png";
+import logoAsset from "@/assets/actes-logo.png.asset.json";
+const logo = logoAsset.url;
 
 export const Route = createFileRoute("/customer")({
   head: () => ({

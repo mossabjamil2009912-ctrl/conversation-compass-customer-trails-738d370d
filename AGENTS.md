@@ -31,5 +31,5 @@ use the editor.
 
 ## ACTES import
 - Preserve original ACTES routes and Arabic design; the application is imported, not redesigned.
-- Keep target TanStack versions and generated Cloud modules; server data handlers use the managed admin client only after original caller guards.
+- Keep target TanStack versions and generated Cloud modules; privileged data access uses the managed admin client only in server code, preserving the original access boundaries.
 - Migration readiness is tracked in `.lovable/migrate-external-project/ledger.json`; missing external credentials or data exports must remain explicit.

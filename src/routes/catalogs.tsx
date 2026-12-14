@@ -13,7 +13,8 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
-import logo from "@/assets/actes-logo.png";
+import logoAsset from "@/assets/actes-logo.png.asset.json";
+const logo = logoAsset.url;
 import { listCatalogs, getCatalog } from "@/lib/catalogs.functions";
 import { offlineQuery } from "@/lib/offline-cache";
 import { loadCatalogPdf } from "@/lib/catalog-pdf-cache";

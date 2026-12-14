@@ -10,7 +10,8 @@ import { downloadBlob, pdfBlob } from "@/lib/file-share";
 import type { Device, StationOverview } from "@/lib/telemetry/solis.server";
 import { PowerFlow } from "./PowerFlow";
 import { InverterReadings } from "./InverterReadings";
-import logo from "@/assets/actes-logo.png";
+import logoAsset from "@/assets/actes-logo.png.asset.json";
+const logo = logoAsset.url;
 
 import { stationText } from "./station-units";
 

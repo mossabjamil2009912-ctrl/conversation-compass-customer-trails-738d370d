@@ -6,7 +6,8 @@ import { QuoteBuilder } from "@/components/QuoteBuilder";
 import { FrontendRedirect } from "@/components/FrontendRedirect";
 import { getAccess } from "@/lib/quote-access.functions";
 import { UserLoginForm } from "@/components/UserLoginForm";
-import logo from "@/assets/actes-logo.png";
+import logoAsset from "@/assets/actes-logo.png.asset.json";
+const logo = logoAsset.url;
 
 export const Route = createFileRoute("/user")({
   head: () => ({

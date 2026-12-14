@@ -12,10 +12,10 @@
   "background_color": "#ffffff",
   "theme_color": "#d71920",
   "icons": [
-    { "src": "/customer-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/customer-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/__l5e/assets-v1/b21b5d2a-a360-46e8-97c0-419f81a3aa9f/customer-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/__l5e/assets-v1/1c9a4268-fd48-4b9f-a5d3-59f1fb03d090/customer-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     {
-      "src": "/customer-icon-512.png",
+      "src": "/__l5e/assets-v1/1c9a4268-fd48-4b9f-a5d3-59f1fb03d090/customer-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

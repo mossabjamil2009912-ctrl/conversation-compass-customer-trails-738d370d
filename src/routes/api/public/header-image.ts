@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// Public header image for WhatsApp bot messages (non-private brand image). Falls back to the bundled /quote-header.jpg.
+// Public header image for WhatsApp bot messages (non-private brand image). Falls back to the bundled /__l5e/assets-v1/f4effca3-501c-45a6-9e61-a8052e67d2a7/quote-header.jpg.
 export const Route = createFileRoute("/api/public/header-image")({
   server: {
     handlers: {
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/api/public/header-image")({
               },
             });
         }
-        return Response.redirect(new URL("/quote-header.jpg", request.url).toString(), 302);
+        return Response.redirect(new URL("/__l5e/assets-v1/f4effca3-501c-45a6-9e61-a8052e67d2a7/quote-header.jpg", request.url).toString(), 302);
       },
     },
   },
