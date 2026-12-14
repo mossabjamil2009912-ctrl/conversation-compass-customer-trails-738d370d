@@ -19,6 +19,7 @@ vi.mock("@/lib/monitoring.functions", () => ({
   adminRemoveSystem: api.mutation,
   adminSaveSystem: api.mutation,
   adminTestSystem: api.mutation,
+  adminRenameSystem: api.mutation,
 }));
 vi.mock("@/lib/use-back-layer", () => ({ useBackLayer: () => {} }));
 vi.mock("@/components/monitoring/station/StationView", () => ({ StationView: () => null }));

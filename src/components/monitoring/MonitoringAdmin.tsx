@@ -484,9 +484,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                   sel.expected_daily_kwh == null ? null : Number(sel.expected_daily_kwh)
                 }
               />
-              {!readOnly && (
-                <StationNameEditor key={`name:${sel.id}`} pw={pw} id={sel.id} name={sel.customer_name || sel.station_id} />
-              )}
+              <StationNameEditor key={`name:${sel.id}`} pw={pw} id={sel.id} name={sel.customer_name || sel.station_id} />
               {!readOnly && (
                 <StationCustomerLink
                   key={sel.id}

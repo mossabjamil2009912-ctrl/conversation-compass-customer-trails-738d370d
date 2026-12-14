@@ -24,6 +24,7 @@ import { nocSummary, type NocStation } from "@/lib/noc";
 import logo from "@/assets/actes-station-default.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
+import { StationNameEditor } from "./StationNameEditor";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Snapshot = { stations: NocStation[]; fetchedAt: string };
@@ -330,6 +331,7 @@ export function NocWallboard({
           </DialogDescription>
           {selected && (
             <div className={`station-${selected.brand}`}>
+              <StationNameEditor key={selected.id} pw={pw} id={selected.id} name={selected.name} />
               <NocStationFlow station={selected} />
             </div>
           )}
