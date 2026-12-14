@@ -79,7 +79,7 @@ export function nocSummary(stations: NocStation[], now: number) {
 /** Include every station classified as working; freshness only governs live measurements. */
 export function nocWorkingPages<T extends { fresh: boolean; state: string }>(
   rows: T[],
-  size = Math.max(1, rows.length),
+  size = 4,
 ) {
   const working = rows.filter((s) => s.state === "ok");
   const pages: T[][] = [];

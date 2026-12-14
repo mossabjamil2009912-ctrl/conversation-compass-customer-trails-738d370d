@@ -164,7 +164,19 @@ export function NocShowcase({
   live: boolean;
   onFocus: (id: string) => void;
 }) {
-  const working = nocWorkingPages(summary.rows).flat();
+  const pages = nocWorkingPages(summary.rows);
+  const working = pages.flat();
+  const [page, setPage] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const current = pages.length ? page % pages.length : 0;
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  useEffect(() => {
+    if (paused || !playing || pages.length < 2) return;
+    const id = setInterval(() => setPage((p) => (p + 1) % pages.length), 10_000);
+    return () => clearInterval(id);
+  }, [paused, playing, pages.length]);
   const total = useCountUp((summary.load ?? summary.pv ?? 0) / 1000);
   const ambient = useAmbient();
   const [clock, setClock] = useState(() => new Date());
@@ -172,8 +184,8 @@ export function NocShowcase({
     const id = setInterval(() => setClock(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  const cards: Row[] = working;
-  // All working stations light up their cities.
+  const cards: Row[] = pages[current] ?? [];
+  // Only the currently displayed stations light up their cities.
   const activeCities = cards.map((s) => mapCity(s.city ?? "")).filter((c) => c != null);
   const critical = summary.critical;
   return (
@@ -242,7 +254,7 @@ export function NocShowcase({
               </div>
             </article>
           </div>
-          <div className="noc-show-cards" aria-label="جميع المحطات العاملة">
+          <div className="noc-show-cards" key={current} aria-label="المحطات العاملة المعروضة">
             {cards.map((s) => (
               <article key={s.id} className={`noc-glass noc-show-card station-${s.brand}`}>
                 <header>
@@ -291,6 +303,30 @@ export function NocShowcase({
               </p>
             )}
           </div>
+          {pages.length > 1 && (
+            <div className="noc-show-dots" aria-label="صفحات المحطات">
+              {pages.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`الصفحة ${i + 1}`}
+                  aria-current={i === current}
+                  onClick={() => {
+                    setPage(i);
+                    setPlaying(false);
+                  }}
+                />
+              ))}
+              <button
+                type="button"
+                className="noc-rotation-control"
+                disabled={paused}
+                onClick={() => setPlaying((p) => !p)}
+              >
+                {playing && !paused ? "إيقاف تبديل المحطات" : "تشغيل تبديل المحطات"}
+              </button>
+            </div>
+          )}
           <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
             <b>
               <TriangleAlert size={22} /> تنبيهات هامة

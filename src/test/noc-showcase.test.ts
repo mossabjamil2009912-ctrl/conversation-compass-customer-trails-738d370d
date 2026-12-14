@@ -9,8 +9,14 @@ describe("nocWorkingPages", () => {
       { id: "stale", fresh: false, state: "ok" },
     ];
     const pages = nocWorkingPages(rows);
-    expect(pages.map((p) => p.length)).toEqual([7]);
+    expect(pages.map((p) => p.length)).toEqual([4, 3]);
     expect(pages.flat().map((s) => s.id)).not.toContain("stopped");
     expect(pages.flat().map((s) => s.id)).toContain("stale");
+  });
+  it("splits every working station into groups of four without duplicates", () => {
+    const rows = Array.from({ length: 10 }, (_, i) => ({ id: i, fresh: true, state: "ok" }));
+    const pages = nocWorkingPages(rows);
+    expect(pages.map((p) => p.length)).toEqual([4, 4, 2]);
+    expect(pages.flat()).toEqual(rows);
   });
 });

@@ -1902,7 +1902,7 @@ body:has(.noc-screen) .app-watermark {
 }
 .noc-show-cards {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.8rem;
   animation: noc-cards-in 0.7s ease-out;
 }
@@ -2330,11 +2330,12 @@ body:has(.noc-tv) {
   margin: 0;
 }
 
-/* Keep every working station readable without clipping the wallboard. */
-.noc-tv .noc-show-cards {
-  overflow-y: auto;
-  align-content: start;
-  grid-auto-rows: minmax(260px, auto);
+.noc-show-dots .noc-rotation-control {
+  width: auto;
+  height: auto;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  color: var(--actes-soft);
 }
 .noc-show-card footer { flex-wrap: wrap; }
 .noc-show-card footer time { font-size: 0.75rem; }
