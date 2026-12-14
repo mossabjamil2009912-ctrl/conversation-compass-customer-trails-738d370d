@@ -38,10 +38,11 @@ use the editor.
 - Monitoring export merges match stations by provider identity and readings by station/timestamp, not external sequence IDs, to avoid overwriting independently generated local records.
 
 - Station renames update only the station display name behind the existing staff password guard, preserving provider identity and telemetry links.
-- The NOC rotates every working station in groups of four every ten seconds, respecting pause and reduced motion; freshness controls live measurements, not inclusion, and reading times remain visible.
+- The NOC rotates every working station in groups of four every ten seconds, respecting pause and reduced motion; freshness controls live measurements, not inclusion. Card reading timestamps are hidden by owner preference.
 
 - Huawei ordinary-account monitoring is an explicit staff-only manual trial; request-scoped cookies stay on the two approved EU5 Huawei hosts, CAPTCHA/rejection is never retried, and public station views use stored readings without logging into Huawei.
 - Huawei readings require provider timestamps and known units; missing channels and unsupported detail tabs stay unavailable rather than inventing measurements.
 
 - Station report presentation isolates RTL labels from LTR values and allows multi-page exports with page numbering and ACTES watermarks; never squeeze growing device lists onto one page.
-- The NOC map uses a transparent asset with undistorted terrain and remapped coordinates when cropping transparent margins; governorate-only labels keep Sanaa and Amanat Al Asimah distinct, and do not alter saved localities. Omit only the top calendar date, retaining measurement times.
+- The NOC map uses a transparent asset with undistorted terrain and remapped coordinates when cropping transparent margins; governorate-only labels keep Sanaa and Amanat Al Asimah distinct, and do not alter saved localities. Hide the top calendar date and card measurement times.
+- Adjust NOC logo, map, meter and card proportions only in the scoped wallboard styles, preserving telemetry logic and rotation.

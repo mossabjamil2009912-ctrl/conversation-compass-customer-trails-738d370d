@@ -1776,7 +1776,7 @@ body:has(.noc-screen) .app-watermark {
 }
 .noc-show-top {
   display: grid;
-  grid-template-columns: minmax(0, 0.55fr) minmax(0, 2.9fr) minmax(0, 0.65fr);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.62fr) minmax(0, 1fr);
   gap: 1rem;
   align-items: stretch;
 }
@@ -2259,7 +2259,7 @@ body:has(.noc-tv) {
 
 /* Larger ACTES logo in the wallboard header. */
 .noc-tv .noc-tv-brand img {
-  width: 220px;
+  width: 270px;
 }
 
 /* A complete landscape canvas: fit the viewport rather than hiding excess content. */
@@ -2286,11 +2286,11 @@ body:has(.noc-tv) {
 .noc-tv .noc-show {
   height: 100%;
   min-height: 0;
-  grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1.3fr) minmax(0, 1.2fr) auto auto;
   gap: 0.65rem;
 }
 .noc-tv .noc-show:not(:has(.noc-show-dots)) {
-  grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1.3fr) minmax(0, 1.2fr) auto;
 }
 .noc-tv .noc-show-top,
 .noc-tv .noc-show-cards,
@@ -2302,11 +2302,11 @@ body:has(.noc-tv) {
   container-type: size;
 }
 .noc-tv .noc-show-map {
-  width: min(100%, 177.777cqh);
+  width: min(100%, 150cqh);
   height: auto;
   aspect-ratio: 16 / 9;
   max-width: 100%;
-  transform: none;
+  transform: translateY(-2cm);
 }
 .noc-tv .noc-show-map img {
   width: 100%;
@@ -2362,16 +2362,4 @@ body:has(.noc-tv) {
   position: absolute;
   left: 1rem;
   top: 0.6rem;
-}
-.noc-tv .noc-show-total span {
-  font-size: 1rem;
-}
-.noc-tv .noc-show-total strong {
-  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
-}
-.noc-tv .noc-show-solar strong {
-  font-size: 2.1rem;
-}
-.noc-tv .noc-show-solar div {
-  padding: 0.6rem;
 }
