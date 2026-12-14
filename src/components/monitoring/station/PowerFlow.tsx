@@ -17,6 +17,7 @@ import { isLoadSupplied, hasEnergyActivity } from "@/lib/telemetry/alerts";
 
 type P = FlowReadings & {
   report?: boolean;
+  compact?: boolean;
   updatedAt?: string | null | undefined;
   source?: string;
   state?: number | undefined;
@@ -130,6 +131,7 @@ function InverterNode({
 
 export function PowerFlow({
   report = false,
+  compact = false,
   state,
   alarm,
   alarmsKnown,
@@ -147,12 +149,12 @@ export function PowerFlow({
   const summary = flowSummary(r);
   const genVisible = r.genKw != null && Number.isFinite(r.genKw);
   const lines = [
-    { k: "solar" as const, d: "M210 106V178", v: r.pvKw },
-    { k: "load" as const, d: "M268 228H316", v: r.loadKw },
-    { k: "grid" as const, d: "M104 228H152", v: r.gridKw },
-    { k: "battery" as const, d: "M210 278V348", v: r.batteryKw },
+    { k: "solar" as const, d: compact ? "M210 64V88" : "M210 106V178", v: r.pvKw },
+    { k: "load" as const, d: compact ? "M268 120H316" : "M268 228H316", v: r.loadKw },
+    { k: "grid" as const, d: compact ? "M104 120H152" : "M104 228H152", v: r.gridKw },
+    { k: "battery" as const, d: compact ? "M210 152V176" : "M210 278V348", v: r.batteryKw },
     ...(genVisible
-      ? [{ k: "gen" as const, d: "M52 348V332Q52 318 68 318H154Q172 318 172 300V278", v: r.genKw }]
+      ? [{ k: "gen" as const, d: compact ? "M52 176V168Q52 160 68 160H140Q172 160 172 152" : "M52 348V332Q52 318 68 318H154Q172 318 172 300V278", v: r.genKw }]
       : []),
   ];
   const node = (
@@ -164,7 +166,7 @@ export function PowerFlow({
     tone: string,
     sub?: ReactNode,
     width = 104,
-    height = 106,
+    height = compact ? 76 : 106,
   ) => (
     <foreignObject x={x} y={y} width={width} height={height}>
       <div className={`flow-node flow-tone-${tone} ${value === 0 ? "flow-idle" : ""}`}>
@@ -173,12 +175,12 @@ export function PowerFlow({
         <b className="flow-node-value" dir="ltr">
           {power(value)}
         </b>
-        {sub && <span className="flow-node-sub">{sub}</span>}
+        {sub && (!compact || tone === "battery") && <span className="flow-node-sub">{sub}</span>}
       </div>
     </foreignObject>
   );
   return (
-    <figure aria-label="تدفق الطاقة الآن" className="energy-flow">
+    <figure aria-label="تدفق الطاقة الآن" className={`energy-flow${compact ? " flow-compact" : ""}`}>
       <div className="flow-heading">
         <span>
           <Zap size={14} /> تدفق الطاقة
@@ -186,7 +188,7 @@ export function PowerFlow({
         <span className="flow-heading-note">قراءات {source}</span>
       </div>
       <svg
-        viewBox="0 0 420 466"
+        viewBox={compact ? "-4 -4 428 264" : "0 0 420 466"}
         className="flow-scene"
         role="img"
         aria-label="مسارات الطاقة اللحظية"
@@ -199,8 +201,8 @@ export function PowerFlow({
               <path
                 d={l.d}
                 stroke={dir === 0 ? "var(--border)" : color}
-                strokeWidth={report ? 4 : 2}
-                strokeOpacity={report || dir === 0 ? 1 : 0.3}
+                strokeWidth={report || compact ? 4 : 2}
+                strokeOpacity={report || compact || dir === 0 ? 1 : 0.3}
                 strokeLinecap="round"
                 fill="none"
               />
@@ -282,8 +284,9 @@ export function PowerFlow({
           "solar",
           r.pvKw === 0 ? (night ? "لا يوجد توليد · ليلاً" : "لا يوجد توليد الآن") : undefined,
           116,
+          compact ? 64 : 106,
         )}
-        <foreignObject x="152" y="178" width="116" height="100">
+        <foreignObject x="152" y={compact ? 88 : 178} width="116" height={compact ? 64 : 100}>
           <InverterNode
             state={state}
             alarm={alarm}
@@ -303,10 +306,10 @@ export function PowerFlow({
             }
           />
         </foreignObject>
-        {node(316, 175, "الأحمال", r.loadKw, <Home className="flow-node-icon" />, "load")}
+        {node(316, compact ? 82 : 175, "الأحمال", r.loadKw, <Home className="flow-node-icon" />, "load")}
         {node(
           0,
-          175,
+          compact ? 82 : 175,
           "الشبكة",
           r.gridKw,
           <UtilityPole className="flow-node-icon" />,
@@ -321,7 +324,7 @@ export function PowerFlow({
         )}
         {node(
           152,
-          348,
+          compact ? 176 : 348,
           "البطارية",
           r.batteryKw,
           <BatteryGauge soc={r.soc} />,
@@ -334,17 +337,17 @@ export function PowerFlow({
                 {r.soc != null && Number.isFinite(r.soc) ? "%" : ""}
               </b>
             </span>
-            {r.batteryKw != null && Number.isFinite(r.batteryKw) && (
+            {!compact && r.batteryKw != null && Number.isFinite(r.batteryKw) && (
               <span>{r.batteryKw < 0 ? "تفريغ" : r.batteryKw > 0 ? "شحن" : "خمول"}</span>
             )}
           </>,
           116,
-          112,
+          compact ? 80 : 112,
         )}
         {genVisible &&
           node(
             0,
-            348,
+            compact ? 176 : 348,
             "المولد",
             r.genKw,
             <Fuel className="flow-node-icon" />,

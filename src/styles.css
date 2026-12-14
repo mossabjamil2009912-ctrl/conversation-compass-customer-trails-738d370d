@@ -2338,6 +2338,8 @@ body:has(.noc-tv) {
 }
 .noc-tv .noc-show-card {
   grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 0.4rem;
+  gap: 0.25rem;
 }
 .noc-tv .noc-show-flow {
   min-height: 0;
@@ -2351,6 +2353,55 @@ body:has(.noc-tv) {
   height: 100%;
   min-height: 0;
   margin: 0;
+}
+
+/* Compress the existing cross-shaped flow only in the wallboard cards. */
+.noc-show-flow .flow-compact .flow-scene {
+  max-width: none;
+}
+.noc-show-flow .flow-compact .flow-node {
+  gap: 2px;
+  padding: 2px;
+  box-shadow: none;
+}
+.noc-show-flow .flow-compact .flow-node-label {
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--foreground);
+}
+.noc-show-flow .flow-compact .flow-node-value {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.noc-show-flow .flow-compact .flow-node-icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+}
+.noc-show-flow .flow-compact .flow-panel-art,
+.noc-show-flow .flow-compact .flow-panel-art > svg:first-child {
+  height: 16px;
+}
+.noc-show-flow .flow-compact .flow-battery-gauge {
+  height: 20px;
+}
+.noc-show-flow .flow-compact .flow-charge-level {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--foreground);
+}
+.noc-show-flow .flow-compact .flow-inverter-art {
+  gap: 1px;
+  padding: 2px 6px;
+}
+.noc-show-flow .flow-compact .flow-device-logo {
+  height: 20px;
+}
+.noc-show-flow .flow-compact .flow-device-status {
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .noc-tv .noc-show-dots .noc-rotation-control {

@@ -57,3 +57,4 @@ use the editor.
 
 - NocEditable clones original wallboard grid elements for session-local movement/scaling; slot-based card transforms survive rotation, editing pauses rotation, and controls render outside canvas zoom.
 - The instantaneous production meter displays summary.pv only, in MW, with unavailable data shown as a dash; never substitute load.
+- Wallboard cards opt into PowerFlow's compact cross layout; keep detail/report geometry unchanged and share measured readings and flow-direction logic.

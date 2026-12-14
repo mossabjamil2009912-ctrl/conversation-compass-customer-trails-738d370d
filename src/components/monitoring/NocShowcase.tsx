@@ -289,6 +289,7 @@ export function NocShowcase({
                   onClick={() => onFocus(s.id)}
                 >
                   <PowerFlow
+                    compact
                     pvKw={s.pv}
                     loadKw={s.load}
                     gridKw={s.fresh ? (s.reading?.grid_kw ?? null) : null}
