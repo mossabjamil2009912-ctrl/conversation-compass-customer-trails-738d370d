@@ -8,37 +8,54 @@ import solarImg from "@/assets/solar_farm_sunset.webp.asset.json";
 type Summary = ReturnType<typeof nocSummary>;
 type Row = Summary["rows"][number];
 
-// City positions as % of the generated Yemen map image.
+// Coordinates refer to the original 4:3 asset; the display crops only vertical transparent margins.
 const CITY_POINTS: [string, number, number][] = [
   ["صعدة", 20, 33],
   ["حجة", 17, 42],
   ["عمران", 22, 45],
-  ["صنعاء", 23, 52],
+  ["أمانة العاصمة", 23, 52],
+  ["صنعاء", 27, 55],
   ["الحديدة", 15, 55],
   ["مأرب", 33, 46],
   ["ذمار", 24, 60],
   ["إب", 22, 66],
   ["تعز", 19, 72],
   ["عدن", 29, 76],
-  ["سيئون", 63, 41],
-  ["المكلا", 64, 59],
+  ["حضرموت", 63, 41],
   ["المحويت", 19, 48],
+  ["الجوف", 32, 35],
+  ["البيضاء", 34, 62],
+  ["شبوة", 45, 59],
+  ["أبين", 37, 70],
+  ["لحج", 26, 71],
+  ["الضالع", 27, 66],
+  ["ريمة", 18, 58],
+  ["المهرة", 84, 29],
+  ["سقطرى", 87, 76],
 ];
-// Areas that belong to a map city (the city label keeps the area, e.g. "خمر-عمران").
 const CITY_ALIASES: Record<string, string> = {
-  "أمانة العاصمة": "صنعاء",
-  "امانة العاصمة": "صنعاء",
+  "امانة العاصمة": "أمانة العاصمة",
+  "أمانة العاصمة": "أمانة العاصمة",
+  "صنعاء العاصمة": "أمانة العاصمة",
   اب: "إب",
   عمرن: "عمران",
+  المكلا: "حضرموت",
+  سيئون: "حضرموت",
+  باجل: "الحديدة",
+  خمر: "عمران",
 };
-/** Map point and label for a station city such as "خمر_عمران". */
+/** Governorate-only display; saved station/locality names remain unchanged. */
 export function mapCity(raw: string): { point: string; label: string } | null {
-  const label = raw.trim().replace(/\s*[_-]\s*/g, "-");
-  if (!label) return null;
-  const parts = label.split("-").map((x) => CITY_ALIASES[x] ?? x);
+  const parts = raw
+    .trim()
+    .replace(/\s*[_-]\s*/g, "-")
+    .split("-");
   for (let i = parts.length - 1; i >= 0; i--) {
-    const hit = CITY_POINTS.find(([n]) => parts[i]!.includes(n));
-    if (hit) return { point: hit[0], label };
+    const part = parts[i]?.trim() ?? "";
+    const canonical = CITY_ALIASES[part] ?? part;
+    if (!canonical) continue;
+    const hit = CITY_POINTS.find(([name]) => canonical.includes(name));
+    if (hit) return { point: hit[0], label: hit[0] };
   }
   return null;
 }
@@ -229,11 +246,11 @@ export function NocShowcase({
                 return (
                   <span
                     key={name}
-                    className={active ? "noc-map-city is-active" : "noc-map-city"}
-                    style={{ left: `${x}%`, top: `${y}%` }}
+                    className={`noc-map-city is-active${name === "أمانة العاصمة" ? " noc-map-capital" : name === "صنعاء" ? " noc-map-sanaa" : ""}`}
+                    style={{ left: `${x}%`, top: `${(y - 12.5) / 0.75}%` }}
                   >
                     <i />
-                    <b>{[...new Set(hits.map((h) => h.label))].join(" · ")}</b>
+                    <b>{name}</b>
                   </span>
                 );
               })}

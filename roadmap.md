@@ -27,3 +27,5 @@
 - [x] Arrange station reports with clear RTL measurements, multi-page PDF and ACTES watermark; preview and two-page download checked.
 - [x] Verify preview, PDF export and station rotation; 21 relevant tests passed, large values and multiple-device layout checked.
 - [x] Reconnect GitHub API and n8n after the latest workspace move; read-only checks passed.
+
+- [x] Display governorates only, separate Sanaa from Amanat Al Asimah, and enlarge the map substantially; desktop/mobile, all groups and rotation verified; 12 tests passed.

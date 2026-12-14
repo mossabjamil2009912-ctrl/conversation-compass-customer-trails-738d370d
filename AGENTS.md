@@ -44,4 +44,4 @@ use the editor.
 - Huawei readings require provider timestamps and known units; missing channels and unsupported detail tabs stay unavailable rather than inventing measurements.
 
 - Station report presentation isolates RTL labels from LTR values and allows multi-page exports with page numbering and ACTES watermarks; never squeeze growing device lists onto one page.
-- The NOC map uses a transparent asset with its original aspect ratio and city coordinates, contained between the meters; omit only the top calendar date, retaining measurement times.
+- The NOC map uses a transparent asset with undistorted terrain and remapped coordinates when cropping transparent margins; governorate-only labels keep Sanaa and Amanat Al Asimah distinct, and do not alter saved localities. Omit only the top calendar date, retaining measurement times.

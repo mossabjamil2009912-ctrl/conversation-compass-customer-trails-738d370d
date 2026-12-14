@@ -74,3 +74,17 @@ describe("station rotation", () => {
     expect(screen.getByRole("heading", { name: "محطة 5" })).toBeInTheDocument();
   });
 });
+
+it("groups locality labels by governorate without changing station names", () => {
+  const cities = ["باجل-الحديدة", "الحديدة", "خمر-عمران", "أمانة العاصمة"];
+  const sample = stations.slice(0, 4).map((s, i) => ({ ...s, city: cities[i] ?? "" }));
+  render(<NocShowcase summary={nocSummary(sample, now)} paused live onFocus={() => {}} />);
+  const map = screen.getByLabelText("خريطة المدن");
+  expect(map.querySelectorAll(".noc-map-city")).toHaveLength(3);
+  expect([...map.querySelectorAll("b")].map((e) => e.textContent)).toEqual([
+    "عمران",
+    "أمانة العاصمة",
+    "الحديدة",
+  ]);
+  expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
+});
