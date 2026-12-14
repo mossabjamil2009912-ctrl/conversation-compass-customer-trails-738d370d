@@ -23,6 +23,7 @@
 - [x] Prepare and verify protected Huawei ordinary-account trial: login and app sync succeeded, 17 stations saved, no provider measurement timestamps returned so no fresh readings fabricated; manual refresh only.
 
 ## Station screen and reports
+- [x] Add four selectable map-color previews while preserving the current default; desktop/mobile palette switching and zoom/reset checked, 12 NOC tests passed. Final palette awaits the owner's choice.
 - [x] Expose protected station-name editing in public monitoring and NOC details; saved/restored a name in the browser, verified reload and mobile controls, and passed 15 tests.
 - [x] Enlarge the background-free Yemen map between the meters and remove the top calendar date; desktop/mobile preview checked.
 - [x] Arrange station reports with clear RTL measurements, multi-page PDF and ACTES watermark; preview and two-page download checked.

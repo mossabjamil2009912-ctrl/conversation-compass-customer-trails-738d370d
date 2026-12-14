@@ -8,6 +8,7 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 /** Transform image and labels together, independently from the wallboard's viewport zoom. */
 export function NocMapViewport({ children }: { children: ReactNode }) {
   const [view, setView] = useState(initial);
+  const [palette, setPalette] = useState("original");
   const [dragging, setDragging] = useState(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const move = (event: PointerEvent<HTMLDivElement>) => {
@@ -38,7 +39,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
   const zoom = (step: number) =>
     setView((v) => ({ ...v, scale: clamp(Number((v.scale + step).toFixed(2)), 0.75, 3) }));
   return (
-    <div className="noc-show-map" aria-label="خريطة المدن">
+    <div className="noc-show-map" aria-label="خريطة المدن" data-map-palette={palette}>
       <div
         className={`noc-map-viewport${dragging ? " is-dragging" : ""}`}
         role="region"
@@ -119,6 +120,16 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
       <span className="noc-map-help" id="noc-map-help">
         اسحب للتحريك · كبّر بإصبعين أو بالأزرار
       </span>
+      <label className="noc-map-palette">
+        <span>نماذج لون الخريطة</span>
+        <select value={palette} onChange={(event) => setPalette(event.target.value)}>
+          <option value="original">اللون الحالي</option>
+          <option value="solar">١ — ذهبي شمسي</option>
+          <option value="actes">٢ — رمادي أكتس</option>
+          <option value="navy">٣ — أزرق الألواح</option>
+          <option value="sand">٤ — رملي دافئ</option>
+        </select>
+      </label>
     </div>
   );
 }

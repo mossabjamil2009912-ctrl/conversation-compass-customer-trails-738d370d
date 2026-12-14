@@ -49,3 +49,4 @@ use the editor.
 - Adjust NOC logo, map, meter and card proportions only in the scoped wallboard styles, preserving telemetry logic and rotation.
 
 - NOC map pan/zoom lives in NocMapViewport, transforming the image and governorate labels together inside a clipped viewport; compensate pointer deltas for wallboard CSS zoom to preserve touch accuracy.
+- Map palette previews use component-local state and image-only filters; keep the original default until the owner chooses, so labels and telemetry remain unchanged.
