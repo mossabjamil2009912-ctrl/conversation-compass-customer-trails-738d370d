@@ -1,0 +1,33 @@
+{
+  "source_commit": "38c24269950954e6d4a54c8823b8a93dcb2e42f9",
+  "expected_counts": {
+    "user_team": 5,
+    "catalog_categories": 7,
+    "customers": 81,
+    "acts_engineers": 4,
+    "monitored_systems": 27,
+    "catalogs": 64,
+    "acts_service_requests": 1,
+    "app_settings": 6,
+    "bot_button_locks": 1006,
+    "bot_texts": 26,
+    "catalog_chunks": 71,
+    "catalog_items": 181,
+    "catalog_profiles": 64,
+    "messages": 2320,
+    "notifications": 47,
+    "orders": 4,
+    "orders_legacy": 21,
+    "quotes": 29,
+    "report_requests": 3,
+    "study_sms": 15,
+    "support_tickets": 4,
+    "system_alerts": 6,
+    "system_daily": 25,
+    "system_readings": 354
+  },
+  "signed_links_stripped": 56,
+  "asset_links_remapped": 37,
+  "datasheets_resolved": 0,
+  "status": "prepared"
+}
